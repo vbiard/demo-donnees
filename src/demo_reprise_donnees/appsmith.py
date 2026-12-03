@@ -1,7 +1,7 @@
 """Install the Appsmith application on a running Appsmith instance.
 
-Steps: create the administrator account on a fresh instance, import the
-application export, connect it to PostgreSQL with the cafe_app role, publish
+Steps: create the administrator account on a fresh instance, close public
+signup, import the application export, connect it to PostgreSQL with the cafe_app role, publish
 it and make it public. An existing application with the same name is replaced.
 """
 
@@ -96,10 +96,12 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def install(url: str, app_file=APP_FILE) -> str:
-    """Install or replace the application; return its public URL."""
+    """Install or replace the application; return its path, e.g. /app/<slug>."""
     client = Appsmith(url)
     client.wait_until_ready()
     client.login(os.environ["APPSMITH_ADMIN_EMAIL"], os.environ["APPSMITH_ADMIN_PASSWORD"])
+    # Only the administrator can sign in; visitors use the public application.
+    client.api("PUT", "/api/v1/tenants", {"isSignupDisabled": True})
 
     workspace_id = client.api("GET", "/api/v1/workspaces/home")[0]["id"]
     export = app_file.read_bytes()
@@ -129,12 +131,14 @@ def install(url: str, app_file=APP_FILE) -> str:
 
     client.api("POST", f"/api/v1/applications/publish/{application['id']}")
     client.api("PUT", f"/api/v1/applications/{application['id']}/changeAccess", {"publicAccess": True})
-    return f"{client.url}/app/{application['slug']}"
+    return f"/app/{application['slug']}"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--url", default=f"http://localhost:{os.environ.get('APPSMITH_PORT', '8080')}",
-                        help="Appsmith base URL")
+                        help="Appsmith base URL used by this command")
+    parser.add_argument("--public-url", help="address shown in the final message (default: --url)")
     args = parser.parse_args()
-    print(f"Application available at {install(args.url)}")
+    path = install(args.url)
+    print(f"Application available at {(args.public_url or args.url).rstrip('/')}{path}")

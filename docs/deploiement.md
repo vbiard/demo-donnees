@@ -1,0 +1,97 @@
+# Déploiement sur un serveur
+
+Installation de la démo sur un serveur Linux, avec l'application Appsmith
+publiée sur un nom de domaine en HTTPS. Seul Docker est nécessaire sur le
+serveur : le chargement des données et l'installation de l'application
+s'exécutent dans un conteneur (service `tools` de `docker-compose.yml`).
+
+## Prérequis
+
+- Un serveur avec 8 Go de mémoire. Au repos, Appsmith occupe environ 1 Go et
+  PostgreSQL quelques dizaines de Mo ; Appsmith en consomme davantage au
+  démarrage et pendant l'import de l'application.
+- Docker avec le plugin Compose.
+- Un nom de domaine (par exemple `demo.example.com`) dont l'enregistrement DNS
+  `A` pointe vers l'adresse IP du serveur.
+- Les ports 80 et 443 ouverts. Appsmith obtient et renouvelle lui-même le
+  certificat HTTPS (Let's Encrypt) pour ce domaine.
+
+PostgreSQL n'est accessible que depuis le serveur lui-même (`127.0.0.1`).
+
+## Installation
+
+```bash
+git clone https://github.com/vbiard/demo-reprise-donnees.git
+cd demo-reprise-donnees
+cp .env.example .env
+```
+
+Dans `.env` :
+
+- remplacer les trois mots de passe (`POSTGRES_PASSWORD`, `APP_DB_PASSWORD`,
+  `APPSMITH_ADMIN_PASSWORD`) par des valeurs générées, par exemple avec
+  `openssl rand -base64 24` ;
+- renseigner `APPSMITH_ADMIN_EMAIL` : c'est l'identifiant du compte
+  administrateur Appsmith, qui sert à modifier l'application ;
+- décommenter `COMPOSE_FILE` et `APPSMITH_DOMAIN`, et indiquer le domaine ;
+- décommenter `HOST_UID` et `HOST_GID` et y mettre les valeurs de `id -u` et
+  `id -g` de l'utilisateur qui lance les commandes.
+
+Avec `COMPOSE_FILE`, chaque commande `docker compose` prend en compte
+`docker-compose.prod.yml`, qui publie Appsmith sur les ports 80 et 443.
+
+Démarrer les services, charger les données puis installer l'application :
+
+```bash
+docker compose up -d
+docker compose run --rm tools
+docker compose run --rm tools appsmith-setup --url http://appsmith --public-url https://demo.example.com
+```
+
+Au premier démarrage, Appsmith met quelques minutes à être disponible ;
+`appsmith-setup` attend qu'il réponde. La commande :
+
+1. crée le compte administrateur ;
+2. ferme l'inscription publique ;
+3. importe l'application depuis `appsmith/ventes-du-cafe.json` ;
+4. la connecte à PostgreSQL avec le rôle `cafe_app` ;
+5. la publie en accès public, sans connexion.
+
+Elle affiche l'adresse de l'application.
+
+La relancer remplace l'application par la version du dépôt. Les modifications
+faites dans l'éditeur Appsmith et non exportées dans le dépôt sont alors perdues.
+
+## Réinitialisation nocturne des données
+
+Les visiteurs peuvent ajouter et modifier des ventes. Pour remettre la base
+dans son état d'origine chaque nuit, ajouter cette ligne à la crontab de
+l'utilisateur (`crontab -e`), en adaptant le chemin :
+
+```cron
+0 4 * * * cd /home/user/demo-reprise-donnees && docker compose run --rm tools >> reset.log 2>&1
+```
+
+La commande recrée les tables et recharge les données depuis le fichier déjà
+téléchargé dans `data/raw/`. Appsmith n'a pas besoin d'être redémarré.
+
+## Mise à jour
+
+```bash
+git pull
+docker compose build tools
+docker compose up -d
+docker compose run --rm tools
+docker compose run --rm tools appsmith-setup --url http://appsmith --public-url https://demo.example.com
+```
+
+Les versions de PostgreSQL et d'Appsmith sont fixées dans `docker-compose.yml`.
+Avant de changer de version d'Appsmith, consulter ses notes de version.
+
+## Sauvegarde
+
+Les données de démonstration se reconstruisent à partir du jeu de données
+source, et l'application à partir de `appsmith/ventes-du-cafe.json`. La seule
+donnée propre au serveur est le volume `appsmith-stacks`, qui contient la
+configuration d'Appsmith et sa clé de chiffrement. Le sauvegarder évite de
+réinstaller l'application en cas de restauration, mais ce n'est pas indispensable.

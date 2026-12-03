@@ -1,0 +1,10 @@
+# Server deployment: Appsmith serves the application on ports 80 and 443,
+# with an automatic HTTPS certificate for APPSMITH_DOMAIN.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  appsmith:
+    ports: !override
+      - "80:80"
+      - "443:443"
+    environment:
+      APPSMITH_CUSTOM_DOMAIN: ${APPSMITH_DOMAIN}
