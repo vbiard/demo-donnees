@@ -5,18 +5,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from demo_reprise_donnees.quality import INVALID_MARKERS
-
-# Reference menu: each item is sold at a single fixed unit price.
-MENU_PRICES = {
-    "Coffee": 2.0,
-    "Tea": 1.5,
-    "Sandwich": 4.0,
-    "Salad": 5.0,
-    "Cake": 3.0,
-    "Cookie": 1.0,
-    "Smoothie": 4.0,
-    "Juice": 3.0,
-}
+from demo_reprise_donnees.reference import MENU_PRICES
 
 # Prices shared by several items cannot identify an item.
 _price_counts = Counter(MENU_PRICES.values())
@@ -24,8 +13,8 @@ ITEM_BY_UNIQUE_PRICE = {
     price: item for item, price in MENU_PRICES.items() if _price_counts[price] == 1
 }
 
-NOT_SPECIFIED = "Not specified"
-OPTIONAL_COLUMNS = ["Payment Method", "Location"]
+# Payment method and location are optional: a missing value stays empty (NULL)
+# instead of rejecting the row.
 REQUIRED_COLUMNS = [
     "Item",
     "Quantity",
@@ -146,20 +135,6 @@ def apply_rules(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def fill_optional(df: pd.DataFrame) -> pd.DataFrame:
-    """Replace missing optional values with an explicit label; return counts."""
-    rows = []
-    for column in OPTIONAL_COLUMNS:
-        mask = df[column].isna()
-        df.loc[mask, column] = NOT_SPECIFIED
-        rows.append(
-            (f"fill_{column.lower().replace(' ', '_')}",
-             f"{column} set to '{NOT_SPECIFIED}'",
-             int(mask.sum()))
-        )
-    return pd.DataFrame(rows, columns=["rule", "description", "cells_fixed"])
-
-
 def split_rejected(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Separate rows still missing a required value, with the reason why."""
     missing = df[REQUIRED_COLUMNS].isna()
@@ -179,6 +154,6 @@ def split_rejected(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def clean(raw: pd.DataFrame) -> CleaningResult:
     """Run the full cleaning pipeline on the raw (all-text) dataset."""
     df = normalize(raw)
-    report = pd.concat([apply_rules(df), fill_optional(df)], ignore_index=True)
+    report = apply_rules(df)
     clean_df, rejected = split_rejected(df)
     return CleaningResult(clean=clean_df, rejected=rejected, report=report)

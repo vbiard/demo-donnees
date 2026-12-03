@@ -1,6 +1,6 @@
 import pandas as pd
 
-from demo_reprise_donnees.transform import NOT_SPECIFIED, clean
+from demo_reprise_donnees.transform import clean
 
 
 def only_row(df: pd.DataFrame) -> pd.Series:
@@ -74,13 +74,13 @@ def test_rules_feed_each_other(make_raw):
     assert row["Item"] == "Salad"
 
 
-def test_optional_columns_are_labelled_not_rejected(make_raw):
+def test_missing_optional_values_stay_empty_without_reject(make_raw):
     raw = make_raw(("T1", "Coffee", "1", "2.0", "2.0", "ERROR", "", "2023-01-05"))
 
     row = only_row(clean(raw).clean)
 
-    assert row["Payment Method"] == NOT_SPECIFIED
-    assert row["Location"] == NOT_SPECIFIED
+    assert pd.isna(row["Payment Method"])
+    assert pd.isna(row["Location"])
 
 
 def test_missing_date_is_rejected_with_reason(make_raw):
@@ -101,5 +101,4 @@ def test_report_counts_each_rule(make_raw):
     report = clean(raw).report.set_index("rule")["cells_fixed"]
 
     assert report["price_from_item"] == 1
-    assert report["fill_payment_method"] == 1
-    assert report["fill_location"] == 0
+    assert report["item_from_price"] == 0

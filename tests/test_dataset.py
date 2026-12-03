@@ -4,7 +4,8 @@ import pytest
 
 from demo_reprise_donnees.extract import RAW_DIR, RAW_FILE, load_raw
 from demo_reprise_donnees.quality import rows_with_invalid
-from demo_reprise_donnees.transform import MENU_PRICES, clean
+from demo_reprise_donnees.reference import MENU_PRICES
+from demo_reprise_donnees.transform import REQUIRED_COLUMNS, clean
 
 pytestmark = pytest.mark.skipif(
     not (RAW_DIR / RAW_FILE).exists(),
@@ -31,7 +32,7 @@ def test_readme_figures(raw, result):
 
 def test_clean_rows_are_consistent(result):
     c = result.clean
-    assert c.notna().all().all()
+    assert c[REQUIRED_COLUMNS].notna().all().all()
     assert (c["Quantity"] * c["Price Per Unit"] == c["Total Spent"]).all()
     assert (c["Item"].map(MENU_PRICES) == c["Price Per Unit"]).all()
     assert c["Transaction ID"].is_unique
