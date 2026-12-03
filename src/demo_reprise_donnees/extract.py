@@ -3,7 +3,7 @@ from pathlib import Path
 import kagglehub
 import pandas as pd
 
-DATASET = "ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training"
+DATASET = "ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training/versions/1"
 RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 RAW_FILE = "dirty_cafe_sales.csv"
 
