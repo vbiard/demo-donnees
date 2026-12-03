@@ -165,8 +165,13 @@ def split_rejected(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     missing = df[REQUIRED_COLUMNS].isna()
     is_rejected = missing.any(axis=1)
     rejected = df[is_rejected].copy()
-    rejected["Reject Reason"] = missing[is_rejected].apply(
-        lambda row: "Missing " + ", ".join(row.index[row]), axis=1
+    rejected["Reject Reason"] = pd.Series(
+        [
+            "Missing " + ", ".join(row.index[row])
+            for _, row in missing[is_rejected].iterrows()
+        ],
+        index=rejected.index,
+        dtype="str",
     )
     return df[~is_rejected].copy(), rejected
 
