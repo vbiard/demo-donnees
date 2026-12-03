@@ -1,84 +1,57 @@
-# Démo de reprise de données : ventes d'un café
+# Reprise de données : ventes d'un café
 
-Ce dépôt est la démonstration complète, code compris, de la prestation
-**[Reprendre et centraliser vos données](https://valentinbiard.fr/demonstrations/reprise-de-donnees)** :
-partir d'un fichier de ventes inexploitable et en faire une base de données
-fiable, sans rien inventer et sans rien perdre en silence.
+Démonstration associée à la prestation
+[Reprendre et centraliser vos données](https://valentinbiard.fr/demonstrations/reprise-de-donnees).
+Ce dépôt contient le code, la base cible et la documentation d'une reprise
+de 10 000 ventes dans une base PostgreSQL.
 
-## Le point de départ
+## Données source
 
-Un export de **10 000 ventes** d'un café, comme on en trouve dans beaucoup
-d'entreprises : **69 % des lignes** contiennent au moins une valeur vide,
-erronée ou inconnue. Article, quantité, prix, montant, date : aucune colonne
-n'est épargnée.
+Jeu de données public
+[Cafe Sales - Dirty Data for Cleaning Training](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training)
+(Kaggle) : 10 000 transactions décrites par un identifiant, un article, une
+quantité, un prix unitaire, un montant, un moyen de paiement, un lieu de vente
+et une date.
 
-> Les données sont un jeu public ([Kaggle](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training)),
-> conçu pour reproduire les défauts d'un fichier réel.
+6 911 lignes (69 %) contiennent au moins une valeur vide, `ERROR` ou `UNKNOWN`.
 
-## Le résultat
+## Résultats
 
-<table>
-  <tr>
-    <td align="center"><h3>31 %</h3>des ventes exploitables<br>sans traitement</td>
-    <td align="center"><h3>→</h3></td>
-    <td align="center"><h3>91 %</h3>des ventes reprises<br>après correction</td>
-  </tr>
-</table>
+| | Lignes | Part |
+|---|---:|---:|
+| Lignes complètes dans la source | 3 089 | 30,9 % |
+| Lignes reprises après correction | 9 064 | 90,6 % |
+| Lignes rejetées, avec leur motif | 936 | 9,4 % |
 
-- **9 064 ventes sur 10 000** sont reprises dans une base PostgreSQL, contre
-  3 089 si l'on s'était contenté d'écarter les lignes incomplètes.
-- **Aucune valeur n'est devinée** : une information manquante n'est complétée
-  que lorsqu'elle se déduit avec certitude des autres (le prix d'un article
-  connu, un montant égal à quantité × prix…).
-- **Les 936 lignes irrécupérables ne sont pas perdues** : elles sont isolées,
-  chacune avec le motif de son rejet, prêtes à être traitées par le métier.
-- **Zéro écart** : nombre de ventes, chiffre d'affaires et quantités sont
-  identiques avant et après le chargement.
-- **La base se protège elle-même** : un prix différent du menu, un montant
-  faux ou un article inconnu sont refusés, y compris pour les saisies futures.
+- Les valeurs manquantes sont complétées à partir du menu (un prix par
+  article) et de la relation montant = quantité × prix unitaire. Un article
+  n'est pas complété lorsque son prix est commun à deux articles.
+- Le nombre de lignes, le chiffre d'affaires (80 041,50) et les quantités
+  vendues (27 358) sont identiques dans les données nettoyées et dans la base.
+- Le schéma de la base impose six règles sur les ventes : article présent au
+  menu, prix conforme au menu, montant égal à quantité × prix unitaire,
+  quantité positive, moyen de paiement et lieu de vente connus. Une insertion
+  qui ne les respecte pas est refusée.
 
-## Voir la démonstration
+## Contenu du dépôt
 
-Le **[notebook de démonstration](notebooks/demo.ipynb)** déroule toute la
-reprise, étape par étape, avec ses résultats. Il se lit directement sur
-GitHub, sans rien installer :
-
-1. Récupération des données brutes
-2. État des lieux de la qualité
-3. Règles de correction
-4. Bilan de la reprise
-5. Chargement dans PostgreSQL et rapprochement
-6. Une base qui se protège : tentatives d'insertion de données incohérentes
-
-## Ce que vous recevez avec une reprise
-
-Les livrables d'une reprise sont présents dans ce dépôt, sur les données de
-démonstration :
-
-| Livrable | Dans ce dépôt |
+| Élément | Description |
 |---|---|
-| Une base de données propre, dont les règles métier sont garanties | [Schéma PostgreSQL](db/schema.sql) |
-| Le dictionnaire de données : ce que contient chaque table et chaque colonne | [Dictionnaire de données](docs/dictionnaire-de-donnees.md) |
-| Les règles qualité : ce qui a été corrigé, comment, et ce qui a été rejeté | [Règles qualité](docs/regles-qualite.md) |
-| La liste des lignes rejetées, avec leur motif | Table `sales_rejects` et fichier CSV |
-| Une reprise rejouable à l'identique, en une commande | [Documentation technique](docs/technique.md) |
+| [Notebook](notebooks/demo.ipynb) | Déroulé de la reprise avec ses résultats, lisible sur GitHub |
+| [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base cible |
+| [Dictionnaire de données](docs/dictionnaire-de-donnees.md) | Description de chaque table et de chaque colonne |
+| [Règles qualité](docs/regles-qualite.md) | Corrections appliquées et critères de rejet |
+| [Documentation technique](docs/technique.md) | Installation, exécution et tests |
 
-## Et ensuite ?
+## Suite
 
-Une fois les données fiables, elles peuvent enfin être utilisées au quotidien :
-formulaires de saisie, tableaux de bord, modification des données avec
-vérification automatique. C'est l'objet de la seconde partie de cette
-démonstration, en préparation.
+Une seconde démonstration, en préparation, portera sur l'exploitation de
+cette base dans une application web : formulaires de saisie, tableaux de
+bord et modification des données.
 
-## Vos données ressemblent à ça ?
+## Contact
 
-Fichiers Excel éparpillés, doublons, valeurs manquantes, export d'un ancien
-logiciel : **[décrivez-moi votre contexte](https://valentinbiard.fr/contact)**,
-je vous propose une solution adaptée.
-
-**Valentin Biard**, ingénieur data · [valentinbiard.fr](https://valentinbiard.fr) ·
+Valentin Biard, ingénieur data ·
+[valentinbiard.fr](https://valentinbiard.fr) ·
+[Contact](https://valentinbiard.fr/contact) ·
 [LinkedIn](https://fr.linkedin.com/in/valentin-biard)
-
----
-
-*Pour installer et lancer la démo vous-même : [documentation technique](docs/technique.md).*
