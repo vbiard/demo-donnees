@@ -18,6 +18,7 @@ import uuid
 from demo_reprise_donnees.config import APP_ROLE, PROJECT_DIR, app_role_password
 
 APP_FILE = PROJECT_DIR / "appsmith" / "ventes-du-cafe.json"
+SAMPLE_APPLICATION = "My first application"
 DATASOURCE_HOST = "db"  # PostgreSQL service name in docker-compose.yml
 
 
@@ -108,7 +109,8 @@ def install(url: str, app_file=APP_FILE) -> str:
     name = json.loads(export)["exportedApplication"]["name"]
 
     for application in client.api("GET", f"/api/v1/applications/home?workspaceId={workspace_id}"):
-        if application["name"] == name:
+        # Also remove the sample application Appsmith creates on a fresh instance.
+        if application["name"] in (name, SAMPLE_APPLICATION):
             client.api("DELETE", f"/api/v1/applications/{application['id']}")
 
     result = client.import_application(workspace_id, export)
