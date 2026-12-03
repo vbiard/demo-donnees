@@ -17,5 +17,19 @@ services:
       timeout: 5s
       retries: 10
 
+  appsmith:
+    image: appsmith/appsmith-ce:v2.7.3
+    restart: unless-stopped
+    environment:
+      APPSMITH_DISABLE_TELEMETRY: "true"
+    ports:
+      - "${APPSMITH_PORT:-8080}:80"
+    volumes:
+      - appsmith-stacks:/appsmith-stacks
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  appsmith-stacks:
