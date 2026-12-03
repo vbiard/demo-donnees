@@ -2,8 +2,12 @@
 
 Démonstration associée à la prestation
 [Reprendre et centraliser vos données](https://valentinbiard.fr/demonstrations/reprise-de-donnees).
-Ce dépôt contient le code, la base cible et la documentation d'une reprise
-de 10 000 ventes dans une base PostgreSQL.
+Ce dépôt contient deux parties :
+
+1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
+   documentation ;
+2. une application web construite sur cette base avec Appsmith : tableau de
+   bord, consultation et modification des ventes, saisie de nouvelles ventes.
 
 ## Données source
 
@@ -15,7 +19,7 @@ et une date.
 
 6 911 lignes (69 %) contiennent au moins une valeur vide, `ERROR` ou `UNKNOWN`.
 
-## Résultats
+## Résultats de la reprise
 
 | | Lignes | Part |
 |---|---:|---:|
@@ -33,21 +37,52 @@ et une date.
   quantité positive, moyen de paiement et lieu de vente connus. Une insertion
   qui ne les respecte pas est refusée.
 
+## Application
+
+L'application est construite avec
+[Appsmith Community Edition](https://github.com/appsmithorg/appsmith), un
+outil open source sans limite de nombre d'utilisateurs. Elle comporte trois
+pages.
+
+**Tableau de bord** : nombre de ventes, chiffre d'affaires, montant moyen
+d'une vente et articles vendus, puis chiffre d'affaires par mois et par
+article, ventes par moyen de paiement et par lieu. Les calculs sont faits par
+des vues SQL de la base.
+
+![Tableau de bord](docs/images/tableau-de-bord.png)
+
+**Ventes** : liste des ventes, avec recherche et pagination. La sélection
+d'une vente ouvre un formulaire de modification.
+
+**Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
+sont proposés d'après le menu et la quantité.
+
+Les règles de contrôle sont appliquées par la base, pas par l'application.
+Une saisie ou une modification qui ne les respecte pas est refusée, et
+l'application affiche le motif :
+
+![Modification refusée : le montant ne correspond pas à la quantité × le prix unitaire](docs/images/ventes.png)
+
+L'application se connecte à la base avec un rôle dédié, qui peut lire,
+ajouter et modifier des ventes, mais pas les supprimer, ni modifier le menu
+ou les référentiels.
+
+Les pages et les requêtes se modifient dans l'éditeur visuel d'Appsmith.
+L'application est versionnée dans le dépôt et s'installe sur un serveur avec
+Docker, en quelques commandes.
+
 ## Contenu du dépôt
 
 | Élément | Description |
 |---|---|
 | [Notebook](notebooks/demo.ipynb) | Déroulé de la reprise avec ses résultats, lisible sur GitHub |
 | [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base cible |
+| [Couche applicative](db/app.sql) | Vues du tableau de bord, messages d'erreur et droits de l'application |
+| [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |
 | [Dictionnaire de données](docs/dictionnaire-de-donnees.md) | Description de chaque table et de chaque colonne |
 | [Règles qualité](docs/regles-qualite.md) | Corrections appliquées et critères de rejet |
 | [Documentation technique](docs/technique.md) | Installation, exécution et tests |
-
-## Suite
-
-Une seconde démonstration, en préparation, portera sur l'exploitation de
-cette base dans une application web : formulaires de saisie, tableaux de
-bord et modification des données.
+| [Déploiement](docs/deploiement.md) | Installation sur un serveur |
 
 ## Contact
 

@@ -1,13 +1,15 @@
 # Documentation technique
 
-Comment installer, lancer et faire évoluer la démo. Pour la présentation du
+Comment installer, lancer et faire évoluer la démo en local. L'installation
+sur un serveur est décrite dans le [guide de déploiement](deploiement.md). Pour la présentation du
 projet et de ses résultats, voir le [README](../README.md).
 
 ## Prérequis
 
 - [uv](https://docs.astral.sh/uv/)
 - Python 3.15 (installé automatiquement par uv si besoin)
-- [Docker](https://docs.docker.com/get-docker/) avec Docker Compose, pour la base PostgreSQL
+- [Docker](https://docs.docker.com/get-docker/) avec Docker Compose, pour PostgreSQL et Appsmith
+- Environ 2 Go de mémoire libre pour Appsmith
 
 Le jeu de données est public : aucun compte Kaggle n'est nécessaire.
 
@@ -15,8 +17,8 @@ Le jeu de données est public : aucun compte Kaggle n'est nécessaire.
 
 ```bash
 uv sync
-cp .env.example .env      # identifiants de la base, à adapter
-docker compose up -d      # démarre PostgreSQL
+cp .env.example .env      # identifiants, à adapter
+docker compose up -d      # démarre PostgreSQL et Appsmith
 ```
 
 Ouvrir ensuite [notebooks/demo.ipynb](../notebooks/demo.ipynb) dans VS Code ou
@@ -28,6 +30,28 @@ Pour exécuter la reprise complète sans le notebook, et afficher le bilan :
 ```bash
 uv run demo-reprise-donnees
 ```
+
+## Lancer l'application Appsmith
+
+Après le chargement des données (notebook ou `uv run demo-reprise-donnees`) :
+
+```bash
+uv run appsmith-setup
+```
+
+La commande attend qu'Appsmith soit démarré (quelques minutes au premier
+lancement), crée le compte administrateur défini dans `.env`
+(`APPSMITH_ADMIN_EMAIL`, `APPSMITH_ADMIN_PASSWORD`) et ferme l'inscription
+publique. Elle importe ensuite l'application, la connecte à PostgreSQL avec le
+rôle `cafe_app` (mot de passe `APP_DB_PASSWORD`), la publie en accès public et
+affiche son adresse : <http://localhost:8080/app/ventes-du-cafe>.
+
+L'éditeur est accessible sur <http://localhost:8080> avec le compte
+administrateur. Relancer `appsmith-setup` remplace l'application par la
+version du dépôt.
+
+Recharger les données (`uv run demo-reprise-donnees`) remet la base dans son
+état d'origine. Les ventes saisies dans l'application sont alors perdues.
 
 ## Étapes de la reprise
 
@@ -52,6 +76,46 @@ La base contient :
 
 Le détail de chaque table est dans le [dictionnaire de données](dictionnaire-de-donnees.md).
 
+## Application Appsmith
+
+L'application repose sur [db/app.sql](../db/app.sql), exécuté à chaque
+chargement :
+
+- des vues (`sales_kpis`, `sales_by_month`, `sales_by_item`,
+  `sales_by_payment_method`, `sales_by_location`) qui calculent les chiffres
+  du tableau de bord ;
+- la table `constraint_messages`, qui associe chaque règle de la table
+  `sales` au message affiché quand une saisie est refusée ;
+- les droits du rôle `cafe_app` : lecture des ventes, des référentiels et
+  des vues, ajout et modification des ventes. Il ne peut pas supprimer de
+  vente ni modifier la référence source d'une vente reprise.
+
+Dans Appsmith, chaque page contient ses requêtes SQL. Les pages Ventes et
+Nouvelle vente ont aussi un objet JavaScript (`SalesActions`,
+`NewSaleActions`) qui lance l'enregistrement. En cas de refus, il retrouve la
+règle concernée dans le message d'erreur de PostgreSQL et affiche le message
+correspondant.
+
+Les vérifications sont faites par la base : l'application ne fait que
+proposer des valeurs (prix du menu, montant) et afficher les refus.
+
+### Versionner une modification de l'application
+
+L'application versionnée est [appsmith/ventes-du-cafe.json](../appsmith/ventes-du-cafe.json).
+Après une modification dans l'éditeur :
+
+1. dans l'éditeur, cliquer sur le nom de l'application puis sur *Export application* ;
+2. remplacer le fichier du dépôt par l'export, mis en forme pour que les
+   diffs restent lisibles :
+
+```bash
+uv run python -m json.tool --indent 2 --no-ensure-ascii \
+    ~/Téléchargements/ventes-du-cafe.json appsmith/ventes-du-cafe.json
+```
+
+L'export ne contient aucun identifiant de connexion : ils sont renseignés par
+`appsmith-setup` à l'installation.
+
 ## Tests
 
 ```bash
@@ -64,7 +128,10 @@ Les tests couvrent :
 - le chargement en base et les règles imposées par la base ;
 - la cohérence entre le [dictionnaire de données](dictionnaire-de-donnees.md)
   et le schéma réel ;
-- les chiffres du README, sur le jeu réel.
+- les chiffres du README, sur le jeu réel ;
+- les vues, les messages et les droits du rôle `cafe_app` ;
+- l'export Appsmith : absence d'identifiants, écritures limitées à la table
+  `sales`, exécution des requêtes de lecture avec le rôle `cafe_app`.
 
 Les tests qui utilisent la base travaillent sur une base de test séparée
 (`cafe_sales_test`), et sont ignorés si PostgreSQL n'est pas démarré. Ceux sur
@@ -81,12 +148,19 @@ src/demo_reprise_donnees/
     transform.py  # normalisation, règles de déduction, rejets
     load.py       # modèle cible, chargement PostgreSQL, export des rejets
     pipeline.py   # enchaînement complet, utilisé par la commande
+    appsmith.py   # installation de l'application (commande appsmith-setup)
 db/
     schema.sql    # schéma cible et règles métier
-docs/             # dictionnaire de données, règles qualité, documentation technique
+    app.sql       # vues, messages et droits utilisés par l'application
+appsmith/
+    ventes-du-cafe.json  # export de l'application Appsmith
+docs/             # dictionnaire de données, règles qualité, documentation technique, déploiement
 notebooks/
     demo.ipynb    # le déroulé de la démo
 tests/            # tests pytest
+Dockerfile        # image du service tools, utilisée sur un serveur
+docker-compose.yml       # PostgreSQL, Appsmith et le service tools
+docker-compose.prod.yml  # publication d'Appsmith en HTTPS sur un serveur
 ```
 
 Le notebook ne contient que la présentation : toute la logique est dans le
