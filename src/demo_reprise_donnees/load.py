@@ -1,16 +1,20 @@
-import sqlite3
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
+import psycopg
 
-TARGET_DIR = Path(__file__).resolve().parents[2] / "data" / "target"
-DATABASE_FILE = "cafe_sales.db"
+from demo_reprise_donnees.config import PROJECT_DIR, database_conninfo
+from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
+
+SCHEMA_FILE = PROJECT_DIR / "db" / "schema.sql"
+TARGET_DIR = PROJECT_DIR / "data" / "target"
 REJECTS_FILE = "rejects.csv"
 
 # Mapping from source columns to the target data model.
 COLUMN_MAPPING = {
-    "Transaction ID": "transaction_id",
+    "Transaction ID": "source_transaction_id",
     "Item": "item",
     "Quantity": "quantity",
     "Price Per Unit": "unit_price",
@@ -19,72 +23,116 @@ COLUMN_MAPPING = {
     "Location": "location",
     "Transaction Date": "transaction_date",
 }
-
-SALES_SCHEMA = """
-CREATE TABLE sales (
-    transaction_id   TEXT PRIMARY KEY,
-    item             TEXT NOT NULL,
-    quantity         INTEGER NOT NULL CHECK (quantity > 0),
-    unit_price       REAL NOT NULL CHECK (unit_price > 0),
-    total_amount     REAL NOT NULL,
-    payment_method   TEXT NOT NULL,
-    location         TEXT NOT NULL,
-    transaction_date TEXT NOT NULL,
-    CHECK (total_amount = quantity * unit_price)
-)
-"""
+TARGET_COLUMNS = list(COLUMN_MAPPING.values())
 
 
 @dataclass
 class LoadResult:
-    database: Path
-    rejects: Path
     rows_loaded: int
     rows_rejected: int
+    rejects_file: Path
 
 
-def to_target_model(clean: pd.DataFrame) -> pd.DataFrame:
-    """Rename columns to the target model and format dates as ISO text."""
-    target = clean.rename(columns=COLUMN_MAPPING)[list(COLUMN_MAPPING.values())]
-    target["transaction_date"] = target["transaction_date"].dt.strftime("%Y-%m-%d")
-    return target
+def _to_db_value(value):
+    """Convert a pandas value to what PostgreSQL expects (NULL, Decimal, date)."""
+    if pd.isna(value):
+        return None
+    if isinstance(value, float):
+        return Decimal(str(value))
+    if isinstance(value, pd.Timestamp):
+        return value.date()
+    return value
+
+
+def _records(df: pd.DataFrame, columns: list[str]) -> list[tuple]:
+    return [tuple(_to_db_value(v) for v in row) for row in df[columns].itertuples(index=False)]
+
+
+def to_target_model(df: pd.DataFrame) -> pd.DataFrame:
+    """Rename source columns to the target data model."""
+    return df.rename(columns=COLUMN_MAPPING)
+
+
+def _copy(cursor: psycopg.Cursor, table: str, columns: list[str], rows: list[tuple]) -> None:
+    with cursor.copy(f"COPY {table} ({', '.join(columns)}) FROM STDIN") as copy:
+        for row in rows:
+            copy.write_row(row)
 
 
 def load(
     clean: pd.DataFrame,
     rejected: pd.DataFrame,
+    conninfo: str | None = None,
     target_dir: Path = TARGET_DIR,
 ) -> LoadResult:
-    """Load clean rows into a fresh SQLite database and export rejects to CSV.
+    """Recreate the target schema and load reference data, sales and rejects.
 
-    The database is recreated on each run so the load is repeatable. The
-    schema enforces the business constraints, so any invalid row makes the
-    whole load fail instead of being silently stored.
+    Everything runs in a single transaction: if any row breaks a database
+    constraint, nothing is loaded. Rejects are also exported to CSV, as a
+    deliverable for the business.
     """
+    sales = to_target_model(clean)
+    rejects = to_target_model(rejected).rename(columns={"Reject Reason": "reject_reason"})
+
+    with psycopg.connect(conninfo or database_conninfo()) as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(SCHEMA_FILE.read_text())
+            _copy(
+                cursor,
+                "menu_items",
+                ["item", "unit_price"],
+                [(item, Decimal(str(price))) for item, price in MENU_PRICES.items()],
+            )
+            _copy(cursor, "payment_methods", ["payment_method"], [(p,) for p in PAYMENT_METHODS])
+            _copy(cursor, "locations", ["location"], [(loc,) for loc in LOCATIONS])
+            _copy(cursor, "sales", TARGET_COLUMNS, _records(sales, TARGET_COLUMNS))
+            reject_columns = TARGET_COLUMNS + ["reject_reason"]
+            _copy(cursor, "sales_rejects", reject_columns, _records(rejects, reject_columns))
+
     target_dir.mkdir(parents=True, exist_ok=True)
-    database = target_dir / DATABASE_FILE
-    rejects = target_dir / REJECTS_FILE
-
-    database.unlink(missing_ok=True)
-    with sqlite3.connect(database) as connection:
-        connection.execute(SALES_SCHEMA)
-        to_target_model(clean).to_sql(
-            "sales", connection, if_exists="append", index=False
-        )
-    connection.close()
-
-    rejected.to_csv(rejects, index=False)
+    rejects_file = target_dir / REJECTS_FILE
+    rejected.to_csv(rejects_file, index=False)
     return LoadResult(
-        database=database,
-        rejects=rejects,
         rows_loaded=len(clean),
         rows_rejected=len(rejected),
+        rejects_file=rejects_file,
     )
 
 
-def read_sales(database: Path = TARGET_DIR / DATABASE_FILE) -> pd.DataFrame:
-    """Read back the loaded sales table from the target database."""
-    with sqlite3.connect(database) as connection:
-        sales = pd.read_sql("SELECT * FROM sales", connection)
-    connection.close()
-    return sales
+def query(sql: str, params: tuple = (), conninfo: str | None = None) -> pd.DataFrame:
+    """Run a read query on the target database and return the result."""
+    with psycopg.connect(conninfo or database_conninfo()) as connection:
+        cursor = connection.execute(sql, params)
+        columns = [column.name for column in cursor.description]
+        return pd.DataFrame(cursor.fetchall(), columns=columns)
+
+
+def target_totals(conninfo: str | None = None) -> dict:
+    """Row count, revenue and quantities in the target, computed by PostgreSQL."""
+    totals = query(
+        "SELECT count(*) AS rows, sum(total_amount) AS revenue, sum(quantity) AS quantity "
+        "FROM sales",
+        conninfo=conninfo,
+    )
+    return totals.iloc[0].to_dict()
+
+
+def try_insert_sale(sale: dict, conninfo: str | None = None) -> str:
+    """Try to insert a sale and report how the database reacts.
+
+    The transaction is always rolled back, so the target is never modified.
+    Returns "accepted" or the name of the constraint that refused the row.
+    """
+    columns = list(sale)
+    sql = (
+        f"INSERT INTO sales ({', '.join(columns)}) "
+        f"VALUES ({', '.join(['%s'] * len(columns))})"
+    )
+    with psycopg.connect(conninfo or database_conninfo()) as connection:
+        try:
+            connection.execute(sql, tuple(sale.values()))
+            outcome = "accepted"
+        except psycopg.errors.IntegrityError as error:
+            outcome = f"refused: {error.diag.constraint_name}"
+        connection.rollback()
+    return outcome
