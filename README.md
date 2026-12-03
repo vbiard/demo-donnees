@@ -86,9 +86,6 @@ tests/            # tests pytest
 Le notebook ne contient que la présentation : toute la logique est dans le
 paquet Python.
 
-Les sorties du notebook ne sont pas versionnées : elles sont supprimées au
-commit par `nbstripout`. Après un clone, activer le filtre une fois avec :
-
-```bash
-uv run nbstripout --install --attributes .gitattributes
-```
+Le notebook est versionné **avec ses résultats**, pour qu'ils soient lisibles
+directement sur GitHub. Après une modification du code, le réexécuter en
+entier avant de le committer, pour que les résultats affichés restent à jour.
