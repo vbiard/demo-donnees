@@ -35,6 +35,12 @@ Ouvrir ensuite [notebooks/demo.ipynb](notebooks/demo.ipynb) dans VS Code ou
 Jupyter, sélectionner le kernel du `.venv` du projet et exécuter toutes les
 cellules. Le notebook télécharge les données au premier lancement.
 
+Pour exécuter la reprise complète sans le notebook, et afficher le bilan :
+
+```bash
+uv run demo-reprise-donnees
+```
+
 ## Étapes de la reprise
 
 1. **Extraction** : téléchargement du CSV dans `data/raw/` et lecture en texte
@@ -61,6 +67,7 @@ src/demo_reprise_donnees/
     quality.py    # profil qualité (valeurs invalides)
     transform.py  # normalisation, règles de déduction, rejets
     load.py       # modèle cible, chargement SQLite, export des rejets
+    pipeline.py   # enchaînement complet, utilisé par la commande
 notebooks/
     demo.ipynb    # le déroulé de la démo
 ```
