@@ -1,4 +1,4 @@
-"""Checks on the real dataset, guarding the figures quoted in the README."""
+"""Checks on the real dataset, guarding the figures quoted in the README and docs."""
 
 import pytest
 

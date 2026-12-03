@@ -1,111 +1,84 @@
 # Démo de reprise de données : ventes d'un café
 
-Démonstration d'une reprise de données de bout en bout : partir d'un export
-source « sale », le fiabiliser, puis le charger dans une base cible, avec un
-bilan chiffré et traçable à chaque étape.
+Ce dépôt est la démonstration complète, code compris, de la prestation
+**[Reprendre et centraliser vos données](https://valentinbiard.fr/demonstrations/reprise-de-donnees)** :
+partir d'un fichier de ventes inexploitable et en faire une base de données
+fiable, sans rien inventer et sans rien perdre en silence.
 
-Les données utilisées sont le jeu public Kaggle
-[Cafe Sales - Dirty Data for Cleaning Training](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training) :
-10 000 ventes d'un café, dont 69 % contiennent au moins une valeur invalide
-(vide, `ERROR` ou `UNKNOWN`).
+## Le point de départ
 
-## Résultat
+Un export de **10 000 ventes** d'un café, comme on en trouve dans beaucoup
+d'entreprises : **69 % des lignes** contiennent au moins une valeur vide,
+erronée ou inconnue. Article, quantité, prix, montant, date : aucune colonne
+n'est épargnée.
 
-| | Lignes | % de la source |
-|---|---:|---:|
-| Source | 10 000 | 100 |
-| Reprises sans correction | 3 089 | 30,9 |
-| **Reprises après correction** | **9 064** | **90,6** |
-| Rejetées, avec motif | 936 | 9,4 |
+> Les données sont un jeu public ([Kaggle](https://www.kaggle.com/datasets/ahmedmohamed2003/cafe-sales-dirty-data-for-cleaning-training)),
+> conçu pour reproduire les défauts d'un fichier réel.
 
-## Prérequis
+## Le résultat
 
-- [uv](https://docs.astral.sh/uv/)
-- Python 3.15 (installé automatiquement par uv si besoin)
-- [Docker](https://docs.docker.com/get-docker/) avec Docker Compose, pour la base PostgreSQL
+<table>
+  <tr>
+    <td align="center"><h3>31 %</h3>des ventes exploitables<br>sans traitement</td>
+    <td align="center"><h3>→</h3></td>
+    <td align="center"><h3>91 %</h3>des ventes reprises<br>après correction</td>
+  </tr>
+</table>
 
-Le jeu de données est public : aucun compte Kaggle n'est nécessaire.
+- **9 064 ventes sur 10 000** sont reprises dans une base PostgreSQL, contre
+  3 089 si l'on s'était contenté d'écarter les lignes incomplètes.
+- **Aucune valeur n'est devinée** : une information manquante n'est complétée
+  que lorsqu'elle se déduit avec certitude des autres (le prix d'un article
+  connu, un montant égal à quantité × prix…).
+- **Les 936 lignes irrécupérables ne sont pas perdues** : elles sont isolées,
+  chacune avec le motif de son rejet, prêtes à être traitées par le métier.
+- **Zéro écart** : nombre de ventes, chiffre d'affaires et quantités sont
+  identiques avant et après le chargement.
+- **La base se protège elle-même** : un prix différent du menu, un montant
+  faux ou un article inconnu sont refusés, y compris pour les saisies futures.
 
-## Lancer la démo
+## Voir la démonstration
 
-```bash
-uv sync
-cp .env.example .env      # identifiants de la base, à adapter
-docker compose up -d      # démarre PostgreSQL
-```
+Le **[notebook de démonstration](notebooks/demo.ipynb)** déroule toute la
+reprise, étape par étape, avec ses résultats. Il se lit directement sur
+GitHub, sans rien installer :
 
-Ouvrir ensuite [notebooks/demo.ipynb](notebooks/demo.ipynb) dans VS Code ou
-Jupyter, sélectionner le kernel du `.venv` du projet et exécuter toutes les
-cellules. Le notebook télécharge les données au premier lancement.
+1. Récupération des données brutes
+2. État des lieux de la qualité
+3. Règles de correction
+4. Bilan de la reprise
+5. Chargement dans PostgreSQL et rapprochement
+6. Une base qui se protège : tentatives d'insertion de données incohérentes
 
-Pour exécuter la reprise complète sans le notebook, et afficher le bilan :
+## Ce que vous recevez avec une reprise
 
-```bash
-uv run demo-reprise-donnees
-```
+Les livrables d'une reprise sont présents dans ce dépôt, sur les données de
+démonstration :
 
-## Étapes de la reprise
+| Livrable | Dans ce dépôt |
+|---|---|
+| Une base de données propre, dont les règles métier sont garanties | [Schéma PostgreSQL](db/schema.sql) |
+| Le dictionnaire de données : ce que contient chaque table et chaque colonne | [Dictionnaire de données](docs/dictionnaire-de-donnees.md) |
+| Les règles qualité : ce qui a été corrigé, comment, et ce qui a été rejeté | [Règles qualité](docs/regles-qualite.md) |
+| La liste des lignes rejetées, avec leur motif | Table `sales_rejects` et fichier CSV |
+| Une reprise rejouable à l'identique, en une commande | [Documentation technique](docs/technique.md) |
 
-1. **Extraction** : téléchargement du CSV dans `data/raw/` et lecture en texte
-   brut, pour conserver les valeurs invalides telles quelles.
-2. **État des lieux** : comptage des valeurs invalides par colonne.
-3. **Correction** : déduction des valeurs manquantes à partir du menu (prix
-   fixe par article) et de la relation `total = quantité × prix`. Les colonnes
-   facultatives (moyen de paiement, lieu) restent vides si l'information manque.
-4. **Rejet** : les lignes auxquelles il manque encore une valeur obligatoire
-   sont isolées, avec leur motif.
-5. **Chargement** : écriture dans PostgreSQL, en une seule transaction, dans
-   un schéma qui impose les règles métier ([db/schema.sql](db/schema.sql)),
-   puis rapprochement source / cible.
+## Et ensuite ?
 
-La base contient :
+Une fois les données fiables, elles peuvent enfin être utilisées au quotidien :
+formulaires de saisie, tableaux de bord, modification des données avec
+vérification automatique. C'est l'objet de la seconde partie de cette
+démonstration, en préparation.
 
-- `sales` : les ventes reprises ;
-- `sales_rejects` : les lignes rejetées et leur motif, aussi exportées dans
-  `data/target/rejects.csv` ;
-- `menu_items`, `payment_methods`, `locations` : les référentiels.
+## Vos données ressemblent à ça ?
 
-## Tests
+Fichiers Excel éparpillés, doublons, valeurs manquantes, export d'un ancien
+logiciel : **[décrivez-moi votre contexte](https://valentinbiard.fr/contact)**,
+je vous propose une solution adaptée.
 
-```bash
-uv run pytest
-```
+**Valentin Biard**, ingénieur data · [valentinbiard.fr](https://valentinbiard.fr) ·
+[LinkedIn](https://fr.linkedin.com/in/valentin-biard)
 
-Les tests couvrent les règles de correction, le chargement en base et ses
-contraintes, et les chiffres de ce README sur le jeu réel. Les tests de
-chargement utilisent une base de test séparée, et sont ignorés si PostgreSQL
-n'est pas démarré ; ceux sur le jeu réel, tant que les données n'ont pas été
-téléchargées.
+---
 
-## Organisation du code
-
-```
-src/demo_reprise_donnees/
-    config.py     # connexion à la base, lue depuis .env
-    extract.py    # téléchargement et lecture des données brutes
-    quality.py    # profil qualité (valeurs invalides)
-    reference.py  # référentiels métier : menu, moyens de paiement, lieux
-    transform.py  # normalisation, règles de déduction, rejets
-    load.py       # modèle cible, chargement PostgreSQL, export des rejets
-    pipeline.py   # enchaînement complet, utilisé par la commande
-db/
-    schema.sql    # schéma cible et règles métier
-notebooks/
-    demo.ipynb    # le déroulé de la démo
-tests/            # tests pytest
-```
-
-Le notebook ne contient que la présentation : toute la logique est dans le
-paquet Python.
-
-Le notebook est versionné **avec ses résultats**, pour qu'ils soient lisibles
-directement sur GitHub. Après une modification du code, le réexécuter en
-entier avant de le committer, pour que les résultats affichés restent à jour :
-
-```bash
-uv run jupyter nbconvert --to notebook --execute --inplace \
-    --ExecutePreprocessor.record_timing=False notebooks/demo.ipynb
-```
-
-Cette commande donne un fichier identique d'une exécution à l'autre : seul un
-changement réel des résultats apparaît dans le diff.
+*Pour installer et lancer la démo vous-même : [documentation technique](docs/technique.md).*
