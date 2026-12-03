@@ -88,4 +88,12 @@ paquet Python.
 
 Le notebook est versionné **avec ses résultats**, pour qu'ils soient lisibles
 directement sur GitHub. Après une modification du code, le réexécuter en
-entier avant de le committer, pour que les résultats affichés restent à jour.
+entier avant de le committer, pour que les résultats affichés restent à jour :
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace \
+    --ExecutePreprocessor.record_timing=False notebooks/demo.ipynb
+```
+
+Cette commande donne un fichier identique d'une exécution à l'autre : seul un
+changement réel des résultats apparaît dans le diff.
