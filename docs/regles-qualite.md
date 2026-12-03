@@ -6,18 +6,15 @@ ou rejetée pendant la reprise. Le code correspondant est dans
 règle sur les données réelles est chiffré dans le
 [notebook de démonstration](../notebooks/demo.ipynb).
 
-## Principes
+## Démarche
 
-1. **Ne rien inventer.** Une valeur manquante n'est complétée que si elle peut
-   être **déduite avec certitude** d'autres valeurs fiables. Dans le doute, la
-   valeur reste manquante.
-2. **Ne rien perdre en silence.** Toute ligne non reprise est conservée, avec
-   le motif de son rejet.
-3. **Tout est rejouable.** La reprise complète se relance à l'identique, en
-   une commande.
-4. **La base est le dernier rempart.** Les règles métier sont aussi inscrites
-   dans la base cible : une donnée incohérente y est refusée, même si elle
-   arrive après la reprise (voir le [dictionnaire de données](dictionnaire-de-donnees.md)).
+- Une valeur manquante est complétée uniquement lorsqu'elle se déduit
+  d'autres colonnes (section 3). Sinon, elle reste vide.
+- Les lignes non reprises sont conservées avec le motif du rejet (section 5).
+- La reprise se relance en une commande et produit le même résultat.
+- Les règles métier sont aussi définies dans la base cible, qui refuse les
+  écritures non conformes, y compris après la reprise (voir le
+  [dictionnaire de données](dictionnaire-de-donnees.md)).
 
 ## 1. Détection des valeurs invalides
 
@@ -36,22 +33,22 @@ en décimal, date en date.
 
 ## 2. Référentiels utilisés
 
-Les déductions s'appuient sur deux sources fiables :
+Les déductions s'appuient sur deux sources :
 
 - **le menu**, fourni par le métier : chaque article a un prix unitaire fixe
   (voir la table `menu_items` du [dictionnaire](dictionnaire-de-donnees.md#menu_items--menu)) ;
-- **la relation `montant = quantité × prix unitaire`**, vérifiée sans
-  exception sur toutes les lignes complètes de la source.
+- **la relation `montant = quantité × prix unitaire`**, vérifiée sur toutes
+  les lignes de la source où ces trois valeurs sont renseignées.
 
 ## 3. Règles de déduction
 
-| # | Valeur manquante | Déduite de | Garde-fou |
+| # | Valeur manquante | Déduite de | Condition |
 |---|---|---|---|
 | R1 | Prix unitaire | Article, via le menu | — |
-| R2 | Article | Prix unitaire, via le menu | Seulement si le prix correspond à **un seul** article. Les prix 3,00 (Cake, Juice) et 4,00 (Sandwich, Smoothie) sont ambigus : l'article n'est pas deviné. |
+| R2 | Article | Prix unitaire, via le menu | Le prix correspond à un seul article. Les prix 3,00 (Cake, Juice) et 4,00 (Sandwich, Smoothie) sont communs à deux articles : l'article n'est pas complété. |
 | R3 | Montant | Quantité × prix unitaire | — |
 | R4 | Prix unitaire | Montant ÷ quantité | — |
-| R5 | Quantité | Montant ÷ prix unitaire | Seulement si le résultat est un **nombre entier**. |
+| R5 | Quantité | Montant ÷ prix unitaire | Le résultat est un nombre entier. |
 
 Les règles s'alimentent entre elles. Par exemple, un prix retrouvé par R4 peut
 ensuite identifier l'article par R2. Elles sont donc rejouées jusqu'à ce
@@ -61,7 +58,7 @@ qu'aucune nouvelle valeur ne soit déduite.
 
 Le **moyen de paiement** et le **lieu de vente** ne sont pas indispensables
 pour exploiter une vente. Quand ils manquent, la ligne est reprise et la
-valeur reste **vide**. Aucune valeur par défaut n'est inventée.
+valeur reste vide.
 
 ## 5. Rejet
 
