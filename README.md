@@ -59,6 +59,16 @@ Les fichiers produits se trouvent dans `data/target/` :
 - `cafe_sales.db` : la base cible (table `sales`) ;
 - `rejects.csv` : les lignes rejetées et leur motif.
 
+## Tests
+
+```bash
+uv run pytest
+```
+
+Les tests couvrent les règles de correction, le chargement en base, et les
+chiffres de ce README sur le jeu réel. Ces derniers sont ignorés tant que les
+données n'ont pas été téléchargées.
+
 ## Organisation du code
 
 ```
@@ -70,6 +80,7 @@ src/demo_reprise_donnees/
     pipeline.py   # enchaînement complet, utilisé par la commande
 notebooks/
     demo.ipynb    # le déroulé de la démo
+tests/            # tests pytest
 ```
 
 Le notebook ne contient que la présentation : toute la logique est dans le
