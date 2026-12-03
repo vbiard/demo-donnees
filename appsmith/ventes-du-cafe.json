@@ -590,11 +590,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 22.0,
-                  "yAxisName": "Chiffre d'affaires",
+                  "yAxisName": "",
                   "chartName": "Chiffre d'affaires par article",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 38.0,
-                  "xAxisName": "Article",
+                  "xAxisName": "Chiffre d'affaires",
                   "chartType": "BAR_CHART"
                 },
                 {
@@ -649,11 +649,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 61.0,
-                  "yAxisName": "Ventes",
+                  "yAxisName": "",
                   "chartName": "Ventes par moyen de paiement",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 0.0,
-                  "xAxisName": "Moyen de paiement",
+                  "xAxisName": "Ventes",
                   "chartType": "BAR_CHART"
                 },
                 {
@@ -708,11 +708,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 61.0,
-                  "yAxisName": "Ventes",
+                  "yAxisName": "",
                   "chartName": "Ventes par lieu",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 32.0,
-                  "xAxisName": "Lieu",
+                  "xAxisName": "Ventes",
                   "chartType": "BAR_CHART"
                 }
               ]
@@ -1247,11 +1247,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 22.0,
-                  "yAxisName": "Chiffre d'affaires",
+                  "yAxisName": "",
                   "chartName": "Chiffre d'affaires par article",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 38.0,
-                  "xAxisName": "Article",
+                  "xAxisName": "Chiffre d'affaires",
                   "chartType": "BAR_CHART"
                 },
                 {
@@ -1306,11 +1306,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 61.0,
-                  "yAxisName": "Ventes",
+                  "yAxisName": "",
                   "chartName": "Ventes par moyen de paiement",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 0.0,
-                  "xAxisName": "Moyen de paiement",
+                  "xAxisName": "Ventes",
                   "chartType": "BAR_CHART"
                 },
                 {
@@ -1365,11 +1365,11 @@
                   "renderMode": "CANVAS",
                   "isLoading": false,
                   "mobileTopRow": 61.0,
-                  "yAxisName": "Ventes",
+                  "yAxisName": "",
                   "chartName": "Ventes par lieu",
                   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
                   "mobileLeftColumn": 32.0,
-                  "xAxisName": "Lieu",
+                  "xAxisName": "Ventes",
                   "chartType": "BAR_CHART"
                 }
               ]
