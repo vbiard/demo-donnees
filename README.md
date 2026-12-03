@@ -22,6 +22,7 @@ Les données utilisées sont le jeu public Kaggle
 
 - [uv](https://docs.astral.sh/uv/)
 - Python 3.15 (installé automatiquement par uv si besoin)
+- [Docker](https://docs.docker.com/get-docker/) avec Docker Compose, pour la base PostgreSQL
 
 Le jeu de données est public : aucun compte Kaggle n'est nécessaire.
 
@@ -29,6 +30,8 @@ Le jeu de données est public : aucun compte Kaggle n'est nécessaire.
 
 ```bash
 uv sync
+cp .env.example .env      # identifiants de la base, à adapter
+docker compose up -d      # démarre PostgreSQL
 ```
 
 Ouvrir ensuite [notebooks/demo.ipynb](notebooks/demo.ipynb) dans VS Code ou
@@ -48,16 +51,19 @@ uv run demo-reprise-donnees
 2. **État des lieux** : comptage des valeurs invalides par colonne.
 3. **Correction** : déduction des valeurs manquantes à partir du menu (prix
    fixe par article) et de la relation `total = quantité × prix`. Les colonnes
-   facultatives (moyen de paiement, lieu) reçoivent la valeur `Not specified`.
+   facultatives (moyen de paiement, lieu) restent vides si l'information manque.
 4. **Rejet** : les lignes auxquelles il manque encore une valeur obligatoire
    sont isolées, avec leur motif.
-5. **Chargement** : écriture dans une base SQLite dont le schéma impose les
-   règles métier, export des rejets en CSV, puis rapprochement source / cible.
+5. **Chargement** : écriture dans PostgreSQL, en une seule transaction, dans
+   un schéma qui impose les règles métier ([db/schema.sql](db/schema.sql)),
+   puis rapprochement source / cible.
 
-Les fichiers produits se trouvent dans `data/target/` :
+La base contient :
 
-- `cafe_sales.db` : la base cible (table `sales`) ;
-- `rejects.csv` : les lignes rejetées et leur motif.
+- `sales` : les ventes reprises ;
+- `sales_rejects` : les lignes rejetées et leur motif, aussi exportées dans
+  `data/target/rejects.csv` ;
+- `menu_items`, `payment_methods`, `locations` : les référentiels.
 
 ## Tests
 
@@ -65,19 +71,25 @@ Les fichiers produits se trouvent dans `data/target/` :
 uv run pytest
 ```
 
-Les tests couvrent les règles de correction, le chargement en base, et les
-chiffres de ce README sur le jeu réel. Ces derniers sont ignorés tant que les
-données n'ont pas été téléchargées.
+Les tests couvrent les règles de correction, le chargement en base et ses
+contraintes, et les chiffres de ce README sur le jeu réel. Les tests de
+chargement utilisent une base de test séparée, et sont ignorés si PostgreSQL
+n'est pas démarré ; ceux sur le jeu réel, tant que les données n'ont pas été
+téléchargées.
 
 ## Organisation du code
 
 ```
 src/demo_reprise_donnees/
+    config.py     # connexion à la base, lue depuis .env
     extract.py    # téléchargement et lecture des données brutes
     quality.py    # profil qualité (valeurs invalides)
+    reference.py  # référentiels métier : menu, moyens de paiement, lieux
     transform.py  # normalisation, règles de déduction, rejets
-    load.py       # modèle cible, chargement SQLite, export des rejets
+    load.py       # modèle cible, chargement PostgreSQL, export des rejets
     pipeline.py   # enchaînement complet, utilisé par la commande
+db/
+    schema.sql    # schéma cible et règles métier
 notebooks/
     demo.ipynb    # le déroulé de la démo
 tests/            # tests pytest
