@@ -4,7 +4,8 @@
 -- write (application form, manual edit, script) goes through the same checks.
 -- Applying this file recreates the schema from scratch: the load is repeatable.
 
-DROP TABLE IF EXISTS sales_rejects, sales, menu_items, payment_methods, locations;
+-- CASCADE also drops the application views built on these tables (db/app.sql).
+DROP TABLE IF EXISTS sales_rejects, sales, menu_items, payment_methods, locations CASCADE;
 
 -- Reference tables -----------------------------------------------------------
 

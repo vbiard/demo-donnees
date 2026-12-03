@@ -108,3 +108,76 @@ Contenu : `Cash`, `Credit Card`, `Digital Wallet`.
 | `location` | texte | ✅ | Lieu de vente. Clé primaire. |
 
 Contenu : `In-store` (sur place), `Takeaway` (à emporter).
+
+# Couche applicative
+
+Objets créés par [db/app.sql](../db/app.sql) pour l'application de
+consultation et de saisie. Ils sont recréés à chaque chargement.
+
+## `constraint_messages` : messages des règles
+
+Message affiché par l'application lorsque la base refuse une écriture.
+
+| Colonne | Type | Obligatoire | Description |
+|---|---|:---:|---|
+| `constraint_name` | texte | ✅ | Nom de la règle de la base, par exemple `sales_total_matches`. Clé primaire. |
+| `message` | texte | ✅ | Message en français, par exemple « Le montant doit être égal à la quantité multipliée par le prix unitaire. » |
+
+## `sales_kpis` : indicateurs
+
+Vue sur l'ensemble des ventes, une seule ligne.
+
+| Colonne | Type | Description |
+|---|---|---|
+| `sales_count` | entier | Nombre de ventes. |
+| `revenue` | décimal | Chiffre d'affaires. |
+| `quantity` | entier | Quantités vendues. |
+| `average_basket` | décimal | Montant moyen d'une vente. |
+| `first_date` | date | Date de la première vente. |
+| `last_date` | date | Date de la dernière vente. |
+
+## `sales_by_month` : ventes par mois
+
+| Colonne | Type | Description |
+|---|---|---|
+| `month` | date | Premier jour du mois. |
+| `sales_count` | entier | Nombre de ventes. |
+| `revenue` | décimal | Chiffre d'affaires. |
+| `quantity` | entier | Quantités vendues. |
+
+## `sales_by_item` : ventes par article
+
+| Colonne | Type | Description |
+|---|---|---|
+| `item` | texte | Article. |
+| `sales_count` | entier | Nombre de ventes. |
+| `revenue` | décimal | Chiffre d'affaires. |
+| `quantity` | entier | Quantités vendues. |
+
+## `sales_by_payment_method` : ventes par moyen de paiement
+
+| Colonne | Type | Description |
+|---|---|---|
+| `payment_method` | texte | Moyen de paiement, ou « Non renseigné ». |
+| `sales_count` | entier | Nombre de ventes. |
+| `revenue` | décimal | Chiffre d'affaires. |
+
+## `sales_by_location` : ventes par lieu
+
+| Colonne | Type | Description |
+|---|---|---|
+| `location` | texte | Lieu de vente, ou « Non renseigné ». |
+| `sales_count` | entier | Nombre de ventes. |
+| `revenue` | décimal | Chiffre d'affaires. |
+
+## Droits de l'application
+
+L'application se connecte avec le rôle `cafe_app`, dont le mot de passe est
+défini dans `.env` (`APP_DB_PASSWORD`). Ce rôle peut :
+
+- lire les référentiels, les messages des règles, les vues et les ventes ;
+- ajouter des ventes et modifier leurs colonnes métier (article, quantité,
+  prix, montant, moyen de paiement, lieu, date).
+
+Il ne peut pas supprimer de ventes, modifier les identifiants, lire les
+rejets, modifier les référentiels ni changer la structure de la base.

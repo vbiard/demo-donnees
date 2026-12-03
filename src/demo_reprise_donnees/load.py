@@ -4,11 +4,18 @@ from pathlib import Path
 
 import pandas as pd
 import psycopg
+from psycopg import sql
 
-from demo_reprise_donnees.config import PROJECT_DIR, database_conninfo
+from demo_reprise_donnees.config import (
+    APP_ROLE,
+    PROJECT_DIR,
+    app_role_password,
+    database_conninfo,
+)
 from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
 
 SCHEMA_FILE = PROJECT_DIR / "db" / "schema.sql"
+APP_FILE = PROJECT_DIR / "db" / "app.sql"
 TARGET_DIR = PROJECT_DIR / "data" / "target"
 REJECTS_FILE = "rejects.csv"
 
@@ -53,6 +60,18 @@ def to_target_model(df: pd.DataFrame) -> pd.DataFrame:
     return df.rename(columns=COLUMN_MAPPING)
 
 
+def _ensure_app_role(cursor: psycopg.Cursor) -> None:
+    """Create the application role if needed and set its password from .env."""
+    cursor.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (APP_ROLE,))
+    if cursor.fetchone() is None:
+        cursor.execute(sql.SQL("CREATE ROLE {} LOGIN").format(sql.Identifier(APP_ROLE)))
+    cursor.execute(
+        sql.SQL("ALTER ROLE {} PASSWORD {}").format(
+            sql.Identifier(APP_ROLE), sql.Literal(app_role_password())
+        )
+    )
+
+
 def _copy(cursor: psycopg.Cursor, table: str, columns: list[str], rows: list[tuple]) -> None:
     with cursor.copy(f"COPY {table} ({', '.join(columns)}) FROM STDIN") as copy:
         for row in rows:
@@ -67,6 +86,9 @@ def load(
 ) -> LoadResult:
     """Recreate the target schema and load reference data, sales and rejects.
 
+    The application layer (views, messages, privileges of the application
+    role) is recreated at the same time.
+
     Everything runs in a single transaction: if any row breaks a database
     constraint, nothing is loaded. Rejects are also exported to CSV, as a
     deliverable for the business.
@@ -77,6 +99,8 @@ def load(
     with psycopg.connect(conninfo or database_conninfo()) as connection:
         with connection.cursor() as cursor:
             cursor.execute(SCHEMA_FILE.read_text())
+            _ensure_app_role(cursor)
+            cursor.execute(APP_FILE.read_text())
             _copy(
                 cursor,
                 "menu_items",

@@ -18,3 +18,11 @@ def database_conninfo(dbname: str | None = None) -> str:
         password=os.environ["POSTGRES_PASSWORD"],
         dbname=dbname or os.environ["POSTGRES_DB"],
     )
+
+
+APP_ROLE = "cafe_app"
+
+
+def app_role_password() -> str:
+    """Password of the database role used by the Appsmith application."""
+    return os.environ["APP_DB_PASSWORD"]
