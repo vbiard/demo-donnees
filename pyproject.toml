@@ -1,7 +1,7 @@
 [project]
 name = "demo-reprise-donnees"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end data migration demo: extract, clean, load and reconcile a dirty cafe sales dataset"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
