@@ -161,6 +161,7 @@ tests/            # tests pytest
 Dockerfile        # image du service tools, utilisée sur un serveur
 docker-compose.yml       # PostgreSQL, Appsmith et le service tools
 docker-compose.prod.yml  # publication d'Appsmith en HTTPS sur un serveur
+docker-compose.proxy.yml # publication derrière un reverse proxy existant
 ```
 
 Le notebook ne contient que la présentation : toute la logique est dans le

@@ -62,6 +62,26 @@ Elle affiche l'adresse de l'application.
 La relancer remplace l'application par la version du dépôt. Les modifications
 faites dans l'éditeur Appsmith et non exportées dans le dépôt sont alors perdues.
 
+## Derrière un reverse proxy existant
+
+Si un reverse proxy tourne déjà dans Docker sur le serveur et occupe les ports
+80 et 443 (Caddy, Traefik…), Appsmith ne peut pas les utiliser. Dans ce cas,
+utiliser `docker-compose.proxy.yml` à la place de `docker-compose.prod.yml` :
+
+- dans `.env`, mettre
+  `COMPOSE_FILE=docker-compose.yml:docker-compose.proxy.yml` et indiquer dans
+  `PROXY_NETWORK` le nom du réseau Docker du proxy (`docker network ls`) ;
+  `APPSMITH_DOMAIN` n'est pas utilisé ;
+- configurer le proxy pour transmettre le domaine à `appsmith:80`. Avec Caddy :
+
+```caddy
+demo.example.com {
+    reverse_proxy appsmith:80
+}
+```
+
+Le proxy gère le certificat HTTPS. Les autres étapes sont identiques.
+
 ## Réinitialisation nocturne des données
 
 Les visiteurs peuvent ajouter et modifier des ventes. Pour remettre la base
@@ -74,6 +94,10 @@ l'utilisateur (`crontab -e`), en adaptant le chemin :
 
 La commande recrée les tables et recharge les données depuis le fichier déjà
 téléchargé dans `data/raw/`. Appsmith n'a pas besoin d'être redémarré.
+
+Elle remet aussi à zéro la limite d'ajouts : l'application peut ajouter au
+plus 500 ventes entre deux chargements (voir le
+[dictionnaire de données](dictionnaire-de-donnees.md#limite-dajouts-de-ventes)).
 
 ## Mise à jour
 
