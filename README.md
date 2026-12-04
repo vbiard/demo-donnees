@@ -44,6 +44,10 @@ L'application est construite avec
 outil open source sans limite de nombre d'utilisateurs. Elle comporte trois
 pages.
 
+[Ouvrir l'application de démonstration](https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7).
+Elle est accessible sans compte. Les ventes ajoutées ou modifiées sont
+effacées chaque nuit, lorsque les données d'origine sont rechargées.
+
 **Tableau de bord** : nombre de ventes, chiffre d'affaires, montant moyen
 d'une vente et articles vendus, puis chiffre d'affaires par mois et par
 article, ventes par moyen de paiement et par lieu. Les calculs sont faits par
