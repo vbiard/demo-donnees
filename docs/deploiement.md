@@ -7,9 +7,11 @@ s'exécutent dans un conteneur (service `tools` de `docker-compose.yml`).
 
 ## Prérequis
 
-- Un serveur avec 8 Go de mémoire. Au repos, Appsmith occupe environ 1 Go et
-  PostgreSQL quelques dizaines de Mo ; Appsmith en consomme davantage au
-  démarrage et pendant l'import de l'application.
+- Un serveur avec au moins 4 Go de mémoire, sans autre service lourd. Au
+  repos, Appsmith occupe environ 1 Go et PostgreSQL quelques dizaines de Mo ;
+  Appsmith en consomme davantage au démarrage et pendant l'import de
+  l'application. La démo tourne sur un serveur de 4 Go qui héberge aussi un
+  site web, avec environ 1 Go de mémoire libre.
 - Docker avec le plugin Compose.
 - Un nom de domaine (par exemple `demo.example.com`) dont l'enregistrement DNS
   `A` pointe vers l'adresse IP du serveur.

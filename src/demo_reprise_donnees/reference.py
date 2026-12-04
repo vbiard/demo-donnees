@@ -1,4 +1,8 @@
-"""Reference data provided by the business, loaded as lookup tables in the target."""
+"""Reference data, loaded as lookup tables in the target.
+
+In a real project the business provides it; here the menu comes from the
+dataset description on Kaggle.
+"""
 
 # Menu: each item is sold at a single fixed unit price.
 MENU_PRICES = {

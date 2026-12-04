@@ -23,19 +23,22 @@ et une date.
 
 | | Lignes | Part |
 |---|---:|---:|
-| Lignes complètes dans la source | 3 089 | 30,9 % |
-| Lignes reprises après correction | 9 064 | 90,6 % |
-| Lignes rejetées, avec leur motif | 936 | 9,4 % |
+| Lignes de la source | 10 000 | 100 % |
+| Reprises telles quelles | 3 089 | 30,9 % |
+| Reprises après correction | 5 975 | 59,8 % |
+| Rejetées, avec leur motif | 936 | 9,4 % |
+
+Au total, 9 064 lignes (90,6 %) sont reprises dans la base.
 
 - Les valeurs manquantes sont complétées à partir du menu (un prix par
   article) et de la relation montant = quantité × prix unitaire. Un article
   n'est pas complété lorsque son prix est commun à deux articles.
 - Le nombre de lignes, le chiffre d'affaires (80 041,50) et les quantités
   vendues (27 358) sont identiques dans les données nettoyées et dans la base.
-- Le schéma de la base impose six règles sur les ventes : article présent au
+- La base de données vérifie six règles sur les ventes : article présent au
   menu, prix conforme au menu, montant égal à quantité × prix unitaire,
-  quantité positive, moyen de paiement et lieu de vente connus. Une insertion
-  qui ne les respecte pas est refusée.
+  quantité positive, moyen de paiement et lieu de vente connus. Un
+  enregistrement qui ne les respecte pas est refusé.
 
 ## Application
 
@@ -50,8 +53,8 @@ effacées chaque nuit, lorsque les données d'origine sont rechargées.
 
 **Tableau de bord** : nombre de ventes, chiffre d'affaires, montant moyen
 d'une vente et articles vendus, puis chiffre d'affaires par mois et par
-article, ventes par moyen de paiement et par lieu. Les calculs sont faits par
-des vues SQL de la base.
+article, ventes par moyen de paiement et par lieu. Les chiffres sont calculés
+par la base de données.
 
 ![Tableau de bord](docs/images/tableau-de-bord.png)
 
@@ -63,31 +66,39 @@ d'une vente ouvre un formulaire de modification.
 **Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
 sont proposés d'après le menu et la quantité.
 
-Les règles de contrôle sont appliquées par la base, pas par l'application.
+Les règles de contrôle sont appliquées par la base de données, pas par
+l'application.
 Une saisie ou une modification qui ne les respecte pas est refusée, et
 l'application affiche le motif, par exemple : « Le montant doit être égal à
 la quantité multipliée par le prix unitaire. »
 
-L'application se connecte à la base avec un rôle dédié, qui peut lire,
-ajouter et modifier des ventes, mais pas les supprimer, ni modifier le menu
-ou les référentiels.
+L'application se connecte à la base avec un compte dédié, qui peut lire,
+ajouter et modifier des ventes, mais pas les supprimer, ni modifier le menu,
+les moyens de paiement ou les lieux de vente.
 
-Les pages et les requêtes se modifient dans l'éditeur visuel d'Appsmith.
-L'application est versionnée dans le dépôt et s'installe sur un serveur avec
-Docker, en quelques commandes.
+Les pages se modifient dans l'éditeur visuel d'Appsmith. L'application est
+enregistrée dans ce dépôt, ce qui permet de suivre ses modifications et de la
+réinstaller à l'identique sur un autre serveur.
 
 ## Contenu du dépôt
 
-| Élément | Description |
+Pour comprendre la reprise :
+
+| Document | Contenu |
 |---|---|
-| [Notebook](notebooks/demo.ipynb) | Déroulé de la reprise avec ses résultats, lisible sur GitHub |
-| [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base cible |
-| [Couche applicative](db/app.sql) | Vues du tableau de bord, messages d'erreur et droits de l'application |
-| [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |
-| [Dictionnaire de données](docs/dictionnaire-de-donnees.md) | Description de chaque table et de chaque colonne |
+| [Notebook](notebooks/demo.ipynb) | Déroulé de la reprise, étape par étape, avec ses résultats |
 | [Règles qualité](docs/regles-qualite.md) | Corrections appliquées et critères de rejet |
+| [Dictionnaire de données](docs/dictionnaire-de-donnees.md) | Description de chaque table et de chaque colonne de la base |
+
+Pour installer ou modifier la démo :
+
+| Élément | Contenu |
+|---|---|
 | [Documentation technique](docs/technique.md) | Installation, exécution et tests |
 | [Déploiement](docs/deploiement.md) | Installation sur un serveur |
+| [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base |
+| [Couche applicative](db/app.sql) | Calculs du tableau de bord, messages d'erreur et droits de l'application |
+| [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |
 
 ## Contact
 

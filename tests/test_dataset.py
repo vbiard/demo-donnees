@@ -28,6 +28,7 @@ def test_readme_figures(raw, result):
     assert (~rows_with_invalid(raw)).sum() == 3_089
     assert len(result.clean) == 9_064
     assert len(result.rejected) == 936
+    assert len(result.clean) - 3_089 == 5_975
 
 
 def test_clean_rows_are_consistent(result):
