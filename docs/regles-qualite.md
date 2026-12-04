@@ -27,7 +27,7 @@ les colonnes sauf l'identifiant de transaction :
 | `ERROR` | Erreur lors de l'export |
 | `UNKNOWN` | Valeur inconnue du système source |
 
-Elles sont toutes traitées comme une **valeur manquante**. Les colonnes sont
+Elles sont toutes traitées comme une valeur manquante. Les colonnes sont
 ensuite converties dans leur type cible : quantité en entier, prix et montant
 en décimal, date en date.
 
@@ -35,10 +35,12 @@ en décimal, date en date.
 
 Les déductions s'appuient sur deux sources :
 
-- **le menu**, fourni par le métier : chaque article a un prix unitaire fixe
-  (voir la table `menu_items` du [dictionnaire](dictionnaire-de-donnees.md#menu_items--menu)) ;
-- **la relation `montant = quantité × prix unitaire`**, vérifiée sur toutes
-  les lignes de la source où ces trois valeurs sont renseignées.
+- le menu, où chaque article a un prix unitaire fixe (voir la table
+  `menu_items` du [dictionnaire](dictionnaire-de-donnees.md#menu_items--menu)).
+  Dans un projet réel, il est fourni par l'entreprise ; ici, il vient de la
+  description du jeu de données ;
+- la relation `montant = quantité × prix unitaire`, vérifiée sur toutes les
+  lignes de la source où ces trois valeurs sont renseignées.
 
 ## 3. Règles de déduction
 
@@ -56,13 +58,13 @@ qu'aucune nouvelle valeur ne soit déduite.
 
 ## 4. Valeurs facultatives
 
-Le **moyen de paiement** et le **lieu de vente** ne sont pas indispensables
+Le moyen de paiement et le lieu de vente ne sont pas indispensables
 pour exploiter une vente. Quand ils manquent, la ligne est reprise et la
 valeur reste vide.
 
 ## 5. Rejet
 
-Une ligne est **rejetée** s'il lui manque encore, après les déductions, une
+Une ligne est rejetée s'il lui manque encore, après les déductions, une
 des valeurs obligatoires suivantes :
 
 - l'article ;
@@ -71,9 +73,10 @@ des valeurs obligatoires suivantes :
 - le montant ;
 - la date.
 
-Le motif liste les valeurs manquantes, par exemple « Missing Item, Transaction
-Date ». Les lignes rejetées sont chargées dans la table `sales_rejects` et
-exportées dans `data/target/rejects.csv`, pour être traitées par le métier.
+Le motif liste les valeurs manquantes, par exemple « Non renseigné : article,
+date ». Les lignes rejetées sont chargées dans la table `sales_rejects` et
+exportées dans `data/target/rejects.csv`, pour que l'entreprise puisse les
+compléter à partir de ses propres documents.
 
 ## 6. Contrôles après chargement
 

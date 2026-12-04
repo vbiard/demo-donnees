@@ -40,7 +40,7 @@ def test_load_writes_sales_and_rejects(make_raw, test_conninfo, tmp_path):
 
     rejects = query("SELECT * FROM sales_rejects", conninfo=test_conninfo)
     assert rejects["source_transaction_id"].tolist() == ["T2"]
-    assert rejects.loc[0, "reject_reason"] == "Missing Transaction Date"
+    assert rejects.loc[0, "reject_reason"] == "Non renseigné : date"
     assert pd.read_csv(loaded.rejects_file)["Transaction ID"].tolist() == ["T2"]
 
 

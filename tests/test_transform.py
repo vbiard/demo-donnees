@@ -44,7 +44,7 @@ def test_item_is_not_guessed_from_shared_price(make_raw):
     result = clean(raw)
 
     assert result.clean.empty
-    assert only_row(result.rejected)["Reject Reason"] == "Missing Item"
+    assert only_row(result.rejected)["Reject Reason"] == "Non renseigné : article"
 
 
 def test_quantity_is_deduced_from_total_and_price(make_raw):
@@ -61,7 +61,7 @@ def test_non_whole_quantity_is_not_accepted(make_raw):
     result = clean(raw)
 
     assert result.clean.empty
-    assert only_row(result.rejected)["Reject Reason"] == "Missing Quantity"
+    assert only_row(result.rejected)["Reject Reason"] == "Non renseigné : quantité"
 
 
 def test_rules_feed_each_other(make_raw):
@@ -89,7 +89,7 @@ def test_missing_date_is_rejected_with_reason(make_raw):
     result = clean(raw)
 
     assert result.clean.empty
-    assert only_row(result.rejected)["Reject Reason"] == "Missing Transaction Date"
+    assert only_row(result.rejected)["Reject Reason"] == "Non renseigné : date"
 
 
 def test_report_counts_each_rule(make_raw):

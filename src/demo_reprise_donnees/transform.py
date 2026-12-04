@@ -135,6 +135,16 @@ def apply_rules(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+# Labels of the required columns in reject reasons, which are read by the business.
+REJECT_LABELS = {
+    "Item": "article",
+    "Quantity": "quantité",
+    "Price Per Unit": "prix unitaire",
+    "Total Spent": "montant",
+    "Transaction Date": "date",
+}
+
+
 def split_rejected(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Separate rows still missing a required value, with the reason why."""
     missing = df[REQUIRED_COLUMNS].isna()
@@ -142,7 +152,7 @@ def split_rejected(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     rejected = df[is_rejected].copy()
     rejected["Reject Reason"] = pd.Series(
         [
-            "Missing " + ", ".join(row.index[row])
+            "Non renseigné : " + ", ".join(REJECT_LABELS[column] for column in row.index[row])
             for _, row in missing[is_rejected].iterrows()
         ],
         index=rejected.index,

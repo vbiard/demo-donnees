@@ -19,7 +19,7 @@ menu_items ──< sales >── payment_methods
                   │
                   └──── locations
 
-sales_rejects  (indépendante : données incomplètes, à traiter par le métier)
+sales_rejects  (indépendante : lignes incomplètes, à compléter par l'entreprise)
 ```
 
 ## `sales` : ventes
@@ -57,15 +57,14 @@ la règle.
 
 Lignes de la source qui n'ont pas pu être reprises, même après correction. Les
 colonnes reprennent celles de `sales`, avec les valeurs obtenues après
-nettoyage, mais **toutes sont facultatives** : ces lignes sont incomplètes par
-nature. Elles sont aussi exportées dans `data/target/rejects.csv`.
+nettoyage, mais toutes sont facultatives, puisque ces lignes sont incomplètes. Elles sont aussi exportées dans `data/target/rejects.csv`.
 
 | Colonne | Type | Obligatoire | Description |
 |---|---|:---:|---|
 | `reject_id` | entier | ✅ | Identifiant technique, généré par la base. |
 | `source_transaction_id` | texte | ✅ | Identifiant de la transaction dans le fichier source. Unique (`sales_rejects_source_transaction_id_key`). |
 | `item`, `quantity`, `unit_price`, `total_amount`, `payment_method`, `location`, `transaction_date` | comme dans `sales` | | Valeurs disponibles après nettoyage. |
-| `reject_reason` | texte | ✅ | Valeurs obligatoires encore manquantes, par exemple « Missing Item, Transaction Date ». |
+| `reject_reason` | texte | ✅ | Valeurs obligatoires encore manquantes, par exemple « Non renseigné : article, date ». |
 
 ## `menu_items` : menu
 
@@ -90,9 +89,9 @@ Contenu :
 | Smoothie | 4,00 |
 | Tea | 1,50 |
 
-> **Simplification de la démo :** chaque article a un prix unique et fixe,
-> comme dans les données source. Pour gérer des changements de prix dans le
-> temps, il faudrait historiser les prix (prix valable à une date donnée).
+Dans cette démonstration, chaque article a un prix unique et fixe, comme dans
+les données source. Pour gérer des changements de prix dans le temps, il
+faudrait conserver l'historique des prix, avec leur date de validité.
 
 ## `payment_methods` : moyens de paiement
 
