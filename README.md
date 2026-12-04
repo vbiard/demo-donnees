@@ -19,6 +19,11 @@ et une date.
 
 6 911 lignes (69 %) contiennent au moins une valeur vide, `ERROR` ou `UNKNOWN`.
 
+Le jeu de données est publié par Ahmed Mohamed (`ahmedmohamed2003` sur Kaggle)
+sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Les extraits de données présents dans le notebook et les captures d'écran sont
+sous la même licence ; le code est sous licence [MIT](LICENSE).
+
 ## Résultats de la reprise
 
 | | Lignes | Part |
