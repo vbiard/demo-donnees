@@ -2583,7 +2583,7 @@
                   "boxShadow": "none",
                   "mobileBottomRow": 72.0,
                   "widgetName": "EditDate",
-                  "minDate": "2000-01-01T00:00:00.000Z",
+                  "minDate": "2023-01-01T00:00:00.000Z",
                   "dateFormat": "DD/MM/YYYY",
                   "dynamicPropertyPathList": [],
                   "topRow": 65.0,
@@ -2635,7 +2635,7 @@
                   "maxDynamicHeight": 9000.0,
                   "firstDayOfWeek": 1.0,
                   "closeOnSelection": true,
-                  "maxDate": "2100-12-31T00:00:00.000Z",
+                  "maxDate": "2023-12-31T00:00:00.000Z",
                   "minDynamicHeight": 4.0
                 },
                 {
@@ -3963,7 +3963,7 @@
                   "boxShadow": "none",
                   "mobileBottomRow": 72.0,
                   "widgetName": "EditDate",
-                  "minDate": "2000-01-01T00:00:00.000Z",
+                  "minDate": "2023-01-01T00:00:00.000Z",
                   "dateFormat": "DD/MM/YYYY",
                   "dynamicPropertyPathList": [],
                   "topRow": 65.0,
@@ -4015,7 +4015,7 @@
                   "maxDynamicHeight": 9000.0,
                   "firstDayOfWeek": 1.0,
                   "closeOnSelection": true,
-                  "maxDate": "2100-12-31T00:00:00.000Z",
+                  "maxDate": "2023-12-31T00:00:00.000Z",
                   "minDynamicHeight": 4.0
                 },
                 {
@@ -4697,7 +4697,7 @@
                   "boxShadow": "none",
                   "mobileBottomRow": 67.0,
                   "widgetName": "NewDate",
-                  "minDate": "2000-01-01T00:00:00.000Z",
+                  "minDate": "2023-01-01T00:00:00.000Z",
                   "dateFormat": "DD/MM/YYYY",
                   "dynamicPropertyPathList": [],
                   "topRow": 60.0,
@@ -4727,7 +4727,7 @@
                   "key": "8a3a247040",
                   "labelTextSize": "0.875rem",
                   "isRequired": true,
-                  "defaultDate": "{{moment().format('YYYY-MM-DD')}}",
+                  "defaultDate": "{{moment('2023-12-31').format('YYYY-MM-DD')}}",
                   "rightColumn": 30.0,
                   "dynamicHeight": "FIXED",
                   "widgetId": "919a00a8e2",
@@ -4749,7 +4749,7 @@
                   "maxDynamicHeight": 9000.0,
                   "firstDayOfWeek": 1.0,
                   "closeOnSelection": true,
-                  "maxDate": "2100-12-31T00:00:00.000Z",
+                  "maxDate": "2023-12-31T00:00:00.000Z",
                   "minDynamicHeight": 4.0
                 },
                 {
@@ -5352,7 +5352,7 @@
                   "boxShadow": "none",
                   "mobileBottomRow": 67.0,
                   "widgetName": "NewDate",
-                  "minDate": "2000-01-01T00:00:00.000Z",
+                  "minDate": "2023-01-01T00:00:00.000Z",
                   "dateFormat": "DD/MM/YYYY",
                   "dynamicPropertyPathList": [],
                   "topRow": 60.0,
@@ -5382,7 +5382,7 @@
                   "key": "8a3a247040",
                   "labelTextSize": "0.875rem",
                   "isRequired": true,
-                  "defaultDate": "{{moment().format('YYYY-MM-DD')}}",
+                  "defaultDate": "{{moment('2023-12-31').format('YYYY-MM-DD')}}",
                   "rightColumn": 30.0,
                   "dynamicHeight": "FIXED",
                   "widgetId": "919a00a8e2",
@@ -5404,7 +5404,7 @@
                   "maxDynamicHeight": 9000.0,
                   "firstDayOfWeek": 1.0,
                   "closeOnSelection": true,
-                  "maxDate": "2100-12-31T00:00:00.000Z",
+                  "maxDate": "2023-12-31T00:00:00.000Z",
                   "minDynamicHeight": 4.0
                 },
                 {

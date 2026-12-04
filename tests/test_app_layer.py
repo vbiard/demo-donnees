@@ -93,3 +93,11 @@ def test_app_role_inserts_are_limited(loaded, app_connection):
         conninfo=loaded,
     )
     assert not message.empty
+
+
+def test_sales_stay_in_the_demo_period(app_connection):
+    sale = VALID_SALE[:-1] + ("2026-06-15",)
+    with pytest.raises(psycopg.errors.CheckViolation, match="sales_date_in_demo_period"):
+        app_connection.execute(
+            f"INSERT INTO sales ({SALE_COLUMNS}) VALUES (%s, %s, %s, %s, %s, %s, %s)", sale
+        )

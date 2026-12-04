@@ -47,6 +47,7 @@ sales_rejects  (indépendante : données incomplètes, à traiter par le métier
 | `sales_payment_method_known` | Le moyen de paiement, s'il est renseigné, fait partie des moyens acceptés. |
 | `sales_location_known` | Le lieu, s'il est renseigné, fait partie des lieux connus. |
 | `sales_source_transaction_id_key` | Une transaction source n'est reprise qu'une fois. |
+| `sales_date_in_demo_period` | La date est comprise en 2023, la période du jeu de données. Ajoutée par la [couche applicative](#couche-applicative), pour que les tableaux de bord de la démonstration restent lisibles. |
 
 Une écriture qui enfreint une de ces règles est refusée, quelle que soit son
 origine (script, application, saisie manuelle), et l'erreur indique le nom de

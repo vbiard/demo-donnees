@@ -23,9 +23,17 @@ INSERT INTO constraint_messages (constraint_name, message) VALUES
     ('sales_payment_method_known', 'Ce moyen de paiement n''est pas accepté.'),
     ('sales_location_known', 'Ce lieu de vente n''est pas connu.'),
     ('sales_source_transaction_id_key', 'Cette transaction source a déjà été reprise.'),
+    ('sales_date_in_demo_period', 'La date doit être comprise en 2023, la période couverte par les données de la démonstration.'),
     ('sales_insert_limit', 'Le nombre d''ajouts de ventes autorisés par jour sur cette démonstration est atteint. Les données sont réinitialisées chaque nuit.');
 
 COMMENT ON TABLE constraint_messages IS 'Readable message for each database rule, shown by the application.';
+
+-- Period of the demonstration data --------------------------------------------
+
+-- The source data covers 2023; keeping new and modified sales in that year
+-- keeps the dashboards readable.
+ALTER TABLE sales ADD CONSTRAINT sales_date_in_demo_period
+    CHECK (transaction_date BETWEEN DATE '2023-01-01' AND DATE '2023-12-31');
 
 -- Limit on sales added through the application -------------------------------
 
