@@ -6,6 +6,7 @@
 -- password comes from the environment.
 
 DROP TABLE IF EXISTS constraint_messages;
+DROP SEQUENCE IF EXISTS app_insert_counter;
 
 -- Messages shown to users when the database refuses a write -------------------
 
@@ -21,9 +22,36 @@ INSERT INTO constraint_messages (constraint_name, message) VALUES
     ('sales_quantity_positive', 'La quantité doit être supérieure à zéro.'),
     ('sales_payment_method_known', 'Ce moyen de paiement n''est pas accepté.'),
     ('sales_location_known', 'Ce lieu de vente n''est pas connu.'),
-    ('sales_source_transaction_id_key', 'Cette transaction source a déjà été reprise.');
+    ('sales_source_transaction_id_key', 'Cette transaction source a déjà été reprise.'),
+    ('sales_insert_limit', 'Le nombre d''ajouts de ventes autorisés par jour sur cette démonstration est atteint. Les données sont réinitialisées chaque nuit.');
 
 COMMENT ON TABLE constraint_messages IS 'Readable message for each database rule, shown by the application.';
+
+-- Limit on sales added through the application -------------------------------
+
+-- Counts insert attempts by the application role since the last load. The
+-- load runs every night on the hosted demo, which resets the counter.
+CREATE SEQUENCE app_insert_counter;
+
+CREATE OR REPLACE FUNCTION limit_app_inserts() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF current_user = 'cafe_app' AND nextval('app_insert_counter') > 500 THEN
+        -- Worded like a constraint violation so the application shows the
+        -- message stored in constraint_messages.
+        RAISE EXCEPTION 'new row for relation "sales" violates constraint "sales_insert_limit"'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER sales_insert_limit
+    BEFORE INSERT ON sales
+    FOR EACH ROW EXECUTE FUNCTION limit_app_inserts();
+
+COMMENT ON SEQUENCE app_insert_counter IS 'Insert attempts by the application role since the last load.';
+COMMENT ON FUNCTION limit_app_inserts() IS 'Refuses inserts by the application role beyond 500 per load.';
 
 -- Dashboard views --------------------------------------------------------------
 
@@ -88,6 +116,7 @@ GRANT SELECT ON sales_kpis, sales_by_month, sales_by_item,
 -- Sales can be read, added and modified, but not deleted. The identifiers
 -- (sale_id, source_transaction_id) cannot be written by the application.
 GRANT SELECT ON sales TO cafe_app;
+GRANT USAGE ON SEQUENCE app_insert_counter TO cafe_app;
 GRANT INSERT (item, quantity, unit_price, total_amount, payment_method, location, transaction_date)
     ON sales TO cafe_app;
 GRANT UPDATE (item, quantity, unit_price, total_amount, payment_method, location, transaction_date)

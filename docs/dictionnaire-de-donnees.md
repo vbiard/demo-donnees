@@ -181,3 +181,12 @@ défini dans `.env` (`APP_DB_PASSWORD`). Ce rôle peut :
 
 Il ne peut pas supprimer de ventes, modifier les identifiants, lire les
 rejets, modifier les référentiels ni changer la structure de la base.
+
+## Limite d'ajouts de ventes
+
+Le déclencheur `sales_insert_limit` refuse les ajouts de ventes du rôle
+`cafe_app` au-delà de 500 depuis le dernier chargement. La séquence
+`app_insert_counter` compte les tentatives d'ajout, y compris celles refusées
+par une autre règle. Le chargement remet le compteur à zéro ; sur la démo
+hébergée, il a lieu chaque nuit. Les ventes chargées depuis la source ne sont
+pas concernées.

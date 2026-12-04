@@ -79,3 +79,17 @@ def test_app_role_can_read_add_and_modify_sales(app_connection):
 def test_app_role_cannot_delete_or_change_structure(app_connection, statement):
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         app_connection.execute(statement)
+
+
+def test_app_role_inserts_are_limited(loaded, app_connection):
+    with psycopg.connect(loaded, autocommit=True) as owner:
+        owner.execute("SELECT setval('app_insert_counter', 500)")
+    with pytest.raises(psycopg.errors.CheckViolation, match='constraint "sales_insert_limit"'):
+        app_connection.execute(
+            f"INSERT INTO sales ({SALE_COLUMNS}) VALUES (%s, %s, %s, %s, %s, %s, %s)", VALID_SALE
+        )
+    message = query(
+        "SELECT message FROM constraint_messages WHERE constraint_name = 'sales_insert_limit'",
+        conninfo=loaded,
+    )
+    assert not message.empty
