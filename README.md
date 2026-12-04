@@ -54,14 +54,15 @@ des vues SQL de la base.
 **Ventes** : liste des ventes, avec recherche et pagination. La sélection
 d'une vente ouvre un formulaire de modification.
 
+![Liste des ventes et formulaire de modification](docs/images/ventes.png)
+
 **Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
 sont proposés d'après le menu et la quantité.
 
 Les règles de contrôle sont appliquées par la base, pas par l'application.
 Une saisie ou une modification qui ne les respecte pas est refusée, et
-l'application affiche le motif :
-
-![Modification refusée : le montant ne correspond pas à la quantité × le prix unitaire](docs/images/ventes.png)
+l'application affiche le motif, par exemple : « Le montant doit être égal à
+la quantité multipliée par le prix unitaire. »
 
 L'application se connecte à la base avec un rôle dédié, qui peut lire,
 ajouter et modifier des ventes, mais pas les supprimer, ni modifier le menu
