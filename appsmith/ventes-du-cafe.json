@@ -493,7 +493,7 @@
                   "mobileRightColumn": 38.0,
                   "chartData": {
                     "b90710608f": {
-                      "seriesName": "Chiffre d'affaires",
+                      "seriesName": "",
                       "data": "{{GetByMonth.data.map(r => ({x: r.month, y: Number(r.revenue)}))}}"
                     }
                   },
@@ -552,7 +552,7 @@
                   "mobileRightColumn": 64.0,
                   "chartData": {
                     "6ffb80ef6d": {
-                      "seriesName": "Chiffre d'affaires",
+                      "seriesName": "",
                       "data": "{{GetByItem.data.map(r => ({x: r.item, y: Number(r.revenue)}))}}"
                     }
                   },
@@ -611,7 +611,7 @@
                   "mobileRightColumn": 32.0,
                   "chartData": {
                     "7ca6d7b78d": {
-                      "seriesName": "Ventes",
+                      "seriesName": "",
                       "data": "{{GetByPayment.data.map(r => ({x: r.payment_method, y: Number(r.sales_count)}))}}"
                     }
                   },
@@ -670,7 +670,7 @@
                   "mobileRightColumn": 64.0,
                   "chartData": {
                     "1c842fad33": {
-                      "seriesName": "Ventes",
+                      "seriesName": "",
                       "data": "{{GetByLocation.data.map(r => ({x: r.location, y: Number(r.sales_count)}))}}"
                     }
                   },
@@ -1150,7 +1150,7 @@
                   "mobileRightColumn": 38.0,
                   "chartData": {
                     "b90710608f": {
-                      "seriesName": "Chiffre d'affaires",
+                      "seriesName": "",
                       "data": "{{GetByMonth.data.map(r => ({x: r.month, y: Number(r.revenue)}))}}"
                     }
                   },
@@ -1209,7 +1209,7 @@
                   "mobileRightColumn": 64.0,
                   "chartData": {
                     "6ffb80ef6d": {
-                      "seriesName": "Chiffre d'affaires",
+                      "seriesName": "",
                       "data": "{{GetByItem.data.map(r => ({x: r.item, y: Number(r.revenue)}))}}"
                     }
                   },
@@ -1268,7 +1268,7 @@
                   "mobileRightColumn": 32.0,
                   "chartData": {
                     "7ca6d7b78d": {
-                      "seriesName": "Ventes",
+                      "seriesName": "",
                       "data": "{{GetByPayment.data.map(r => ({x: r.payment_method, y: Number(r.sales_count)}))}}"
                     }
                   },
@@ -1327,7 +1327,7 @@
                   "mobileRightColumn": 64.0,
                   "chartData": {
                     "1c842fad33": {
-                      "seriesName": "Ventes",
+                      "seriesName": "",
                       "data": "{{GetByLocation.data.map(r => ({x: r.location, y: Number(r.sales_count)}))}}"
                     }
                   },
