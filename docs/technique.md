@@ -44,11 +44,12 @@ lancement), crée le compte administrateur défini dans `.env`
 (`APPSMITH_ADMIN_EMAIL`, `APPSMITH_ADMIN_PASSWORD`) et ferme l'inscription
 publique. Elle importe ensuite l'application, la connecte à PostgreSQL avec le
 rôle `cafe_app` (mot de passe `APP_DB_PASSWORD`), la publie en accès public et
-affiche son adresse : <http://localhost:8080/app/ventes-du-cafe>.
+affiche son adresse, de la forme
+`http://localhost:8080/app/ventes-du-cafe/tableau-de-bord-<identifiant>`.
 
 L'éditeur est accessible sur <http://localhost:8080> avec le compte
-administrateur. Relancer `appsmith-setup` remplace l'application par la
-version du dépôt.
+administrateur. Relancer `appsmith-setup` met l'application à jour avec la
+version du dépôt, sans changer son adresse.
 
 Recharger les données (`uv run demo-reprise-donnees`) remet la base dans son
 état d'origine. Les ventes saisies dans l'application sont alors perdues.

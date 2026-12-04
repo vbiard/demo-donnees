@@ -1,8 +1,9 @@
 """Install the Appsmith application on a running Appsmith instance.
 
 Steps: create the administrator account on a fresh instance, close public
-signup, import the application export, connect it to PostgreSQL with the cafe_app role, publish
-it and make it public. An existing application with the same name is replaced.
+signup, import the application export, connect it to PostgreSQL with the
+cafe_app role, publish it and make it public. An existing application with the
+same name is updated in place, so its address does not change.
 """
 
 import argparse
@@ -74,13 +75,15 @@ class Appsmith:
         if "error" in location:
             raise RuntimeError("Appsmith login failed: check APPSMITH_ADMIN_EMAIL and APPSMITH_ADMIN_PASSWORD")
 
-    def import_application(self, workspace_id: str, export: bytes) -> dict:
+    def import_application(self, workspace_id: str, export: bytes, application_id: str | None = None) -> dict:
+        """Import an export; with application_id, update that application in place."""
         boundary = uuid.uuid4().hex
         body = (
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"app.json\"\r\n"
             "Content-Type: application/json\r\n\r\n"
         ).encode() + export + f"\r\n--{boundary}--\r\n".encode()
-        status, _, raw = self.request("POST", f"/api/v1/applications/import/{workspace_id}", body,
+        query = f"?applicationId={application_id}" if application_id else ""
+        status, _, raw = self.request("POST", f"/api/v1/applications/import/{workspace_id}{query}", body,
                                       f"multipart/form-data; boundary={boundary}")
         data = json.loads(raw)
         if not data.get("responseMeta", {}).get("success"):
@@ -97,7 +100,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def install(url: str, app_file=APP_FILE) -> str:
-    """Install or replace the application; return its path, e.g. /app/<slug>."""
+    """Install or update the application; return the path of its home page."""
     client = Appsmith(url)
     client.wait_until_ready()
     client.login(os.environ["APPSMITH_ADMIN_EMAIL"], os.environ["APPSMITH_ADMIN_PASSWORD"])
@@ -108,13 +111,17 @@ def install(url: str, app_file=APP_FILE) -> str:
     export = app_file.read_bytes()
     name = json.loads(export)["exportedApplication"]["name"]
 
+    existing_id = None
     for application in client.api("GET", f"/api/v1/applications/home?workspaceId={workspace_id}"):
-        # Also remove the sample application Appsmith creates on a fresh instance.
-        if application["name"] in (name, SAMPLE_APPLICATION):
+        if application["name"] == name:
+            existing_id = application["id"]
+        elif application["name"] == SAMPLE_APPLICATION:
+            # Sample application Appsmith creates on a fresh instance.
             client.api("DELETE", f"/api/v1/applications/{application['id']}")
 
-    result = client.import_application(workspace_id, export)
-    application = result["application"]
+    # Updating in place keeps the application and page ids, so its address
+    # stays the same from one installation to the next.
+    application = client.import_application(workspace_id, export, existing_id)["application"]
 
     for datasource in client.api("GET", f"/api/v1/datasources?workspaceId={workspace_id}"):
         for environment_id, storage in datasource["datasourceStorages"].items():
@@ -133,7 +140,10 @@ def install(url: str, app_file=APP_FILE) -> str:
 
     client.api("POST", f"/api/v1/applications/publish/{application['id']}")
     client.api("PUT", f"/api/v1/applications/{application['id']}/changeAccess", {"publicAccess": True})
-    return f"/app/{application['slug']}"
+    # Appsmith needs the page in the address: /app/<application>/<page>-<page id>.
+    pages = client.api("GET", f"/api/v1/pages?applicationId={application['id']}&mode=PUBLISHED")["pages"]
+    home = next(page for page in pages if page["isDefault"])
+    return f"/app/{application['slug']}/{home['slug']}-{home['id']}"
 
 
 def main() -> None:

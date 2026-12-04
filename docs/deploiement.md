@@ -24,6 +24,7 @@ PostgreSQL n'est accessible que depuis le serveur lui-même (`127.0.0.1`).
 git clone https://github.com/vbiard/demo-reprise-donnees.git
 cd demo-reprise-donnees
 cp .env.example .env
+mkdir data    # sinon Docker le crée au nom de root et le chargement échoue
 ```
 
 Dans `.env` :
@@ -57,10 +58,12 @@ Au premier démarrage, Appsmith met quelques minutes à être disponible ;
 4. la connecte à PostgreSQL avec le rôle `cafe_app` ;
 5. la publie en accès public, sans connexion.
 
-Elle affiche l'adresse de l'application.
+Elle affiche l'adresse de l'application, qui inclut l'identifiant de sa page
+d'accueil.
 
-La relancer remplace l'application par la version du dépôt. Les modifications
-faites dans l'éditeur Appsmith et non exportées dans le dépôt sont alors perdues.
+La relancer met l'application à jour avec la version du dépôt, sans changer
+son adresse. Les modifications faites dans l'éditeur Appsmith et non exportées
+dans le dépôt sont alors perdues.
 
 ## Derrière un reverse proxy existant
 
