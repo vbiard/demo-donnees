@@ -27,7 +27,7 @@ PostgreSQL n'est accessible que depuis le serveur lui-même (`127.0.0.1`).
 git clone https://github.com/vbiard/demo-reprise-donnees.git
 cd demo-reprise-donnees
 cp .env.example .env
-mkdir data backups    # sinon Docker les crée au nom de root et l'écriture échoue
+mkdir data backups imports    # sinon Docker les crée au nom de root et l'écriture échoue
 ```
 
 Dans `.env` :
@@ -122,6 +122,12 @@ tables et recharge les données depuis le fichier déjà téléchargé dans
 Le rechargement remet aussi à zéro la limite d'ajouts : l'application peut
 ajouter au plus 500 ventes entre deux chargements (voir le
 [dictionnaire de données](dictionnaire-de-donnees.md#limite-dajouts-de-ventes)).
+
+### Import des ventes de la caisse
+
+Chaque nuit à 4 h 10, la caisse simulée dépose les ventes du jour dans
+`imports/`, puis à 4 h 15 le service les importe (voir
+l'[import quotidien](imports.md)).
 
 ## Mise à jour
 

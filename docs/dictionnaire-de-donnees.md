@@ -175,8 +175,8 @@ Vue sur l'ensemble des ventes, une seule ligne.
 L'application se connecte avec le rôle `cafe_app`, dont le mot de passe est
 défini dans `.env` (`APP_DB_PASSWORD`). Ce rôle peut :
 
-- lire les référentiels, les messages des règles, les vues, les ventes et le
-  journal des sauvegardes ;
+- lire les référentiels, les messages des règles, les vues, les ventes et les
+  journaux des sauvegardes et des imports ;
 - ajouter des ventes et modifier leurs colonnes métier (article, quantité,
   prix, montant, moyen de paiement, lieu, date).
 
@@ -216,3 +216,44 @@ Une ligne par sauvegarde, écrite par la commande `db-backup` (voir la
 | `succeeded` | booléen | ✅ | Vrai si la sauvegarde a réussi et si sa restauration dans une base temporaire a retrouvé les mêmes données. |
 | `message` | texte | ✅ | Résultat, en français, par exemple « Restauration vérifiée : 6 tables identiques, dont 9 064 ventes. » |
 | `removed_at` | date et heure | | Date de suppression du fichier par la règle de conservation. Vide tant qu'il est conservé. |
+
+## `import_log` : imports
+
+Une ligne par fichier importé, écrite par la commande `data-import` (voir
+l'[import quotidien](imports.md)). L'application peut la lire.
+
+| Colonne | Type | Obligatoire | Description |
+|---|---|:---:|---|
+| `import_id` | entier | ✅ | Identifiant technique, généré par la base. |
+| `imported_at` | date et heure | ✅ | Date de l'import. |
+| `file_name` | texte | ✅ | Nom du fichier importé. |
+| `rows_read` | entier | ✅ | Nombre de lignes du fichier, hors en-tête. |
+| `rows_loaded` | entier | ✅ | Lignes chargées dans `sales`. |
+| `rows_corrected` | entier | ✅ | Parmi les lignes chargées, celles qui contenaient une valeur invalide, complétée ou laissée vide par les règles de correction. |
+| `rows_rejected` | entier | ✅ | Lignes rejetées car incomplètes. |
+| `rows_duplicate` | entier | ✅ | Lignes écartées car déjà présentes dans le fichier ou dans la base. |
+| `succeeded` | booléen | ✅ | Faux si le fichier n'a pas pu être lu ou chargé : aucune ligne n'est alors chargée. |
+| `message` | texte | ✅ | Résultat, en français, par exemple « 35 lignes : 32 chargées (dont 5 corrigées), 2 rejetées, 1 doublon écarté. » |
+
+## `import_rejects` : lignes écartées à l'import
+
+Lignes des fichiers importés qui n'ont pas été chargées, telles qu'elles
+figurent dans le fichier, avec leur motif. L'application peut la lire.
+
+| Colonne | Type | Obligatoire | Description |
+|---|---|:---:|---|
+| `import_reject_id` | entier | ✅ | Identifiant technique, généré par la base. |
+| `import_id` | entier | ✅ | Import concerné, dans `import_log`. |
+| `line_number` | entier | ✅ | Numéro de la ligne dans le fichier, l'en-tête étant la ligne 1. |
+| `source_transaction_id` | texte | | Identifiant de la transaction, tel que dans le fichier. |
+| `item` | texte | | Article, tel que dans le fichier. |
+| `quantity` | texte | | Quantité, telle que dans le fichier. |
+| `unit_price` | texte | | Prix unitaire, tel que dans le fichier. |
+| `total_amount` | texte | | Montant, tel que dans le fichier. |
+| `payment_method` | texte | | Moyen de paiement, tel que dans le fichier. |
+| `location` | texte | | Lieu de vente, tel que dans le fichier. |
+| `transaction_date` | texte | | Date, telle que dans le fichier. |
+| `reject_reason` | texte | ✅ | Motif : valeurs obligatoires manquantes (« Non renseigné : date ») ou doublon (« Doublon : ligne répétée dans le fichier », « Doublon : vente déjà présente dans la base »). |
+
+Règle : `import_rejects_import_known`, l'import doit exister dans
+`import_log`.

@@ -10,6 +10,7 @@ x-tools: &tools
   volumes:
     - ./data:/app/data
     - ./backups:/app/backups
+    - ./imports:/app/imports
   depends_on:
     db:
       condition: service_healthy
@@ -49,7 +50,7 @@ services:
 
   # One-off commands, run with `docker compose run --rm tools ...`: load the
   # data (default command), install the Appsmith application, back up or
-  # restore the database.
+  # restore the database, import files.
   tools:
     <<: *tools
     profiles: ["tools"]

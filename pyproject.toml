@@ -16,6 +16,8 @@ demo-reprise-donnees = "demo_reprise_donnees:main"
 appsmith-setup = "demo_reprise_donnees.appsmith:main"
 db-backup = "demo_reprise_donnees.backup:main_backup"
 db-restore = "demo_reprise_donnees.backup:main_restore"
+cash-register-export = "demo_reprise_donnees.imports:main_export"
+data-import = "demo_reprise_donnees.imports:main_import"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]

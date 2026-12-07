@@ -52,7 +52,7 @@ def _to_db_value(value):
     return value
 
 
-def _records(df: pd.DataFrame, columns: list[str]) -> list[tuple]:
+def records(df: pd.DataFrame, columns: list[str]) -> list[tuple]:
     return [tuple(_to_db_value(v) for v in row) for row in df[columns].itertuples(index=False)]
 
 
@@ -73,7 +73,7 @@ def ensure_app_role(cursor: psycopg.Cursor) -> None:
     )
 
 
-def _copy(cursor: psycopg.Cursor, table: str, columns: list[str], rows: list[tuple]) -> None:
+def copy_rows(cursor: psycopg.Cursor, table: str, columns: list[str], rows: list[tuple]) -> None:
     with cursor.copy(f"COPY {table} ({', '.join(columns)}) FROM STDIN") as copy:
         for row in rows:
             copy.write_row(row)
@@ -104,17 +104,17 @@ def load(
             ensure_app_role(cursor)
             cursor.execute(OPERATIONS_FILE.read_text())
             cursor.execute(APP_FILE.read_text())
-            _copy(
+            copy_rows(
                 cursor,
                 "menu_items",
                 ["item", "unit_price"],
                 [(item, Decimal(str(price))) for item, price in MENU_PRICES.items()],
             )
-            _copy(cursor, "payment_methods", ["payment_method"], [(p,) for p in PAYMENT_METHODS])
-            _copy(cursor, "locations", ["location"], [(loc,) for loc in LOCATIONS])
-            _copy(cursor, "sales", TARGET_COLUMNS, _records(sales, TARGET_COLUMNS))
+            copy_rows(cursor, "payment_methods", ["payment_method"], [(p,) for p in PAYMENT_METHODS])
+            copy_rows(cursor, "locations", ["location"], [(loc,) for loc in LOCATIONS])
+            copy_rows(cursor, "sales", TARGET_COLUMNS, records(sales, TARGET_COLUMNS))
             reject_columns = TARGET_COLUMNS + ["reject_reason"]
-            _copy(cursor, "sales_rejects", reject_columns, _records(rejects, reject_columns))
+            copy_rows(cursor, "sales_rejects", reject_columns, records(rejects, reject_columns))
 
     target_dir.mkdir(parents=True, exist_ok=True)
     rejects_file = target_dir / REJECTS_FILE

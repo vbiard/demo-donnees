@@ -10,3 +10,9 @@
 # Every night at 4:00, reload the original data: sales added or modified by
 # visitors are erased. Specific to the public demonstration.
 0 4 * * * demo-reprise-donnees
+
+# Every night at 4:10, the simulated cash register writes the day's sales into
+# imports/; at 4:15, the files waiting there are imported. In a real setup the
+# register software writes the file and only the import is scheduled.
+10 4 * * * cash-register-export
+15 4 * * * data-import

@@ -32,7 +32,7 @@ from demo_reprise_donnees.config import PROJECT_DIR, database_conninfo
 from demo_reprise_donnees.load import OPERATIONS_FILE, ensure_app_role
 
 BACKUP_DIR = PROJECT_DIR / "backups"
-LOG_TABLES = ["backup_log"]
+LOG_TABLES = ["backup_log", "import_log", "import_rejects"]
 
 # Retention: every backup of the last 7 days, and the last backup of each of
 # the 4 most recent weeks.
