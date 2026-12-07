@@ -72,8 +72,8 @@ La commande :
 3. affiche le nombre de ventes et le chiffre d'affaires restaurés, et les
    compare à ceux enregistrés dans `backup_log` lors de la sauvegarde.
 
-Le journal `backup_log` n'est pas modifié. Appsmith n'a pas besoin d'être
-redémarré.
+Les journaux des sauvegardes et des imports ne sont pas modifiés. Appsmith
+n'a pas besoin d'être redémarré.
 
 Si la base est illisible et que la sauvegarde préalable échoue, ajouter
 `--no-backup-first`.
@@ -100,8 +100,9 @@ Cette copie n'est pas mise en place sur la démo.
 
 ## Ce qui n'est pas sauvegardé
 
-- Le journal `backup_log`, volontairement : restaurer une sauvegarde ne doit
-  pas effacer l'historique des sauvegardes plus récentes.
+- Les journaux `backup_log`, `import_log` et `import_rejects`,
+  volontairement : restaurer une sauvegarde ne doit pas effacer l'historique
+  des sauvegardes et des imports plus récents.
 - La configuration d'Appsmith (volume `appsmith-stacks`) : l'application se
   réinstalle à partir de `appsmith/ventes-du-cafe.json` (voir le
   [guide de déploiement](deploiement.md#sauvegarde-dappsmith)).

@@ -12,13 +12,15 @@
 Démonstration de la prestation
 [Données](https://valentinbiard.fr/prestations#%F0%9F%93%8A-donnees),
 présentée sur [valentinbiard.fr](https://valentinbiard.fr/demonstrations/donnees).
-Ce dépôt contient trois parties :
+Ce dépôt contient quatre parties :
 
 1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
    documentation ;
 2. une application web construite sur cette base avec Appsmith : tableau de
    bord, consultation et modification des ventes, saisie de nouvelles ventes ;
-3. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
+3. l'import automatique des ventes exportées chaque jour par le logiciel de
+   caisse ;
+4. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
    par une restauration.
 
 ## Données source
@@ -61,7 +63,7 @@ Au total, 9 064 lignes (90,6 %) sont reprises dans la base.
 
 L'application est construite avec
 [Appsmith Community Edition](https://github.com/appsmithorg/appsmith), un
-outil open source sans limite de nombre d'utilisateurs. Elle comporte quatre
+outil open source sans limite de nombre d'utilisateurs. Elle comporte cinq
 pages.
 
 [Ouvrir l'application de démonstration](https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7).
@@ -83,6 +85,10 @@ d'une vente ouvre un formulaire de modification.
 **Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
 sont proposés d'après le menu et la quantité.
 
+**Imports** : dernier import des ventes de la caisse, historique des
+fichiers importés et lignes écartées, avec leur motif (voir
+[Import quotidien](#import-quotidien)).
+
 **Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
 historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
 
@@ -102,6 +108,27 @@ Les pages se modifient dans l'éditeur visuel d'Appsmith. L'application est
 enregistrée dans ce dépôt, ce qui permet de suivre ses modifications et de la
 réinstaller à l'identique sur un autre serveur.
 
+## Import quotidien
+
+Chaque nuit, le logiciel de caisse du café dépose les ventes du jour dans un
+fichier CSV, au même format que le fichier repris et avec les mêmes défauts.
+Le fichier est importé automatiquement :
+
+- **Doublons** : les ventes répétées dans le fichier ou déjà présentes dans
+  la base sont écartées.
+- **Nettoyage** : les règles de correction de la reprise complètent les
+  valeurs manquantes quand c'est possible ; les lignes incomplètes sont
+  rejetées.
+- **Chargement** : les lignes valides sont ajoutées aux ventes en une seule
+  fois ; si la base refuse une ligne, rien n'est chargé.
+- **Suivi** : chaque fichier importé et chaque ligne écartée, avec son motif,
+  sont enregistrés dans la base et affichés dans la page Imports de
+  l'application.
+
+Sur la démo, la caisse est simulée : elle produit chaque jour un fichier
+d'environ 30 ventes, avec quelques valeurs invalides et parfois une vente en
+double.
+
 ## Sauvegardes
 
 La base est sauvegardée automatiquement chaque nuit. Chaque sauvegarde est
@@ -119,7 +146,7 @@ restaurée avec succès.
   sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en
   arrière.
 
-Les tâches planifiées (sauvegarde, puis réinitialisation de la démo) sont
+Les tâches planifiées (sauvegarde, réinitialisation de la démo, import) sont
 définies dans le dépôt et lancées par un service Docker : rien n'est à
 configurer sur le serveur.
 
@@ -139,8 +166,9 @@ Pour installer ou modifier la démo :
 |---|---|
 | [Documentation technique](docs/technique.md) | Installation, exécution et tests |
 | [Déploiement](docs/deploiement.md) | Installation sur un serveur |
+| [Import quotidien](docs/imports.md) | Fonctionnement et suivi de l'import des ventes de la caisse |
 | [Sauvegardes](docs/sauvegardes.md) | Procédure de sauvegarde et de restauration |
-| [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde et de la réinitialisation |
+| [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde, de la réinitialisation et de l'import |
 | [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base |
 | [Couche applicative](db/app.sql) | Calculs du tableau de bord, messages d'erreur et droits de l'application |
 | [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |

@@ -74,7 +74,8 @@ La base contient :
 - `sales_rejects` : les lignes rejetées et leur motif, aussi exportées dans
   `data/target/rejects.csv` ;
 - `menu_items`, `payment_methods`, `locations` : les référentiels ;
-- `backup_log` : l'historique des sauvegardes, créé par
+- `backup_log`, `import_log` et `import_rejects` : l'historique des
+  sauvegardes et des imports, créé par
   [db/operations.sql](../db/operations.sql) et conservé d'un chargement à
   l'autre.
 
@@ -94,7 +95,8 @@ chargement :
   des vues, ajout et modification des ventes. Il ne peut pas supprimer de
   vente ni modifier la référence source d'une vente reprise.
 
-La page Sauvegardes lit la table `backup_log`, en lecture seule.
+Les pages Imports et Sauvegardes lisent les tables `import_log`,
+`import_rejects` et `backup_log`, en lecture seule.
 
 Dans Appsmith, chaque page contient ses requêtes SQL. Les pages Ventes et
 Nouvelle vente ont aussi un objet JavaScript (`SalesActions`,
@@ -121,6 +123,13 @@ uv run python -m json.tool --indent 2 --no-ensure-ascii \
 
 L'export ne contient aucun identifiant de connexion : ils sont renseignés par
 `appsmith-setup` à l'installation.
+
+## Import quotidien
+
+Les commandes `cash-register-export` (caisse simulée) et `data-import` sont
+décrites dans l'[import quotidien](imports.md). L'import réutilise les
+fonctions de la reprise : lecture (`extract.py`), règles de correction
+(`transform.py`) et écriture en base (`load.py`).
 
 ## Sauvegardes
 
@@ -149,6 +158,8 @@ Les tests couvrent :
 - les vues, les messages et les droits du rôle `cafe_app` ;
 - l'export Appsmith : absence d'identifiants, écritures limitées à la table
   `sales`, exécution des requêtes de lecture avec le rôle `cafe_app` ;
+- l'import : fichier de la caisse simulée, chargement, doublons, fichier
+  d'un autre format, fichier refusé par la base ;
 - les sauvegardes : règle de conservation, vérification par restauration,
   journal, restauration.
 
@@ -176,11 +187,12 @@ src/demo_reprise_donnees/
     load.py       # modèle cible, chargement PostgreSQL, export des rejets
     pipeline.py   # enchaînement complet, utilisé par la commande
     appsmith.py   # installation de l'application (commande appsmith-setup)
+    imports.py    # caisse simulée et import quotidien (cash-register-export, data-import)
     backup.py     # sauvegarde vérifiée et restauration (db-backup, db-restore)
 db/
     schema.sql    # schéma cible et règles métier
     app.sql       # vues, messages et droits utilisés par l'application
-    operations.sql  # journal des sauvegardes, conservé entre les chargements
+    operations.sql  # journaux des sauvegardes et des imports, conservés entre les chargements
 appsmith/
     ventes-du-cafe.json  # export de l'application Appsmith
 docs/             # dictionnaire de données, règles qualité, documentation technique, déploiement
