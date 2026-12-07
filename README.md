@@ -89,6 +89,8 @@ sont proposés d'après le menu et la quantité.
 fichiers importés et lignes écartées, avec leur motif (voir
 [Import quotidien](#import-quotidien)).
 
+![Imports des ventes de la caisse](docs/images/imports.png)
+
 **Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
 historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
 
