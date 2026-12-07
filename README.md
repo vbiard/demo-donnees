@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 Démonstration associée à la prestation
-[Reprendre et centraliser vos données](https://valentinbiard.fr/demonstrations/reprise-de-donnees).
+[Reprendre et exploiter vos données](https://valentinbiard.fr/demonstrations/donnees).
 Ce dépôt contient deux parties :
 
 1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
