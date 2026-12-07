@@ -1,10 +1,19 @@
 # Image of the tools and scheduler services: loads the data, installs the
-# Appsmith application and runs the scheduled jobs,
+# Appsmith application, backs up the database and runs the scheduled jobs,
 # without installing Python on the host. See docs/deploiement.md.
 FROM astral/uv:0.13.12-python3.15-trixie-slim
 
+# PostgreSQL client tools (pg_dump, pg_restore), from the PostgreSQL
+# repository: pg_dump must be at least as recent as the server.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
+    && install -d /usr/share/postgresql-common/pgdg \
+    && curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+        https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+    && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" \
+        > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client-18 \
     && rm -rf /var/lib/apt/lists/*
 
 # Supercronic: cron for containers, runs the jobs listed in scheduler/crontab.

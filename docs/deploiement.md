@@ -27,7 +27,7 @@ PostgreSQL n'est accessible que depuis le serveur lui-même (`127.0.0.1`).
 git clone https://github.com/vbiard/demo-reprise-donnees.git
 cd demo-reprise-donnees
 cp .env.example .env
-mkdir data    # sinon Docker le crée au nom de root et le chargement échoue
+mkdir data backups    # sinon Docker les crée au nom de root et l'écriture échoue
 ```
 
 Dans `.env` :
@@ -107,6 +107,11 @@ service :
 docker compose up -d --build scheduler
 ```
 
+### Sauvegarde de la base
+
+Chaque nuit à 3 h 30, le service sauvegarde la base dans `backups/` et
+vérifie la sauvegarde (voir la [procédure de sauvegarde](sauvegardes.md)).
+
 ### Réinitialisation nocturne des données
 
 Les visiteurs peuvent ajouter et modifier des ventes. Chaque nuit à 4 h, le
@@ -136,10 +141,15 @@ depuis la crontab de l'utilisateur. Elle est désormais faite par le service
 Les versions de PostgreSQL et d'Appsmith sont fixées dans `docker-compose.yml`.
 Avant de changer de version d'Appsmith, consulter ses notes de version.
 
-## Sauvegarde
+## Sauvegardes
 
-Les données de démonstration se reconstruisent à partir du jeu de données
-source, et l'application à partir de `appsmith/ventes-du-cafe.json`. La seule
-donnée propre au serveur est le volume `appsmith-stacks`, qui contient la
-configuration d'Appsmith et sa clé de chiffrement. Le sauvegarder évite de
-réinstaller l'application en cas de restauration, mais ce n'est pas indispensable.
+La base est sauvegardée chaque nuit par le service `scheduler`, et chaque
+sauvegarde est vérifiée par une restauration : voir la
+[procédure de sauvegarde et de restauration](sauvegardes.md).
+
+### Sauvegarde d'Appsmith
+
+Le volume `appsmith-stacks` contient la configuration d'Appsmith et sa clé de
+chiffrement. Il n'est pas sauvegardé : l'application se réinstalle à
+l'identique à partir de `appsmith/ventes-du-cafe.json`. Le sauvegarder évite
+seulement de la réinstaller.

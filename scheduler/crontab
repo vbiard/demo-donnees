@@ -3,6 +3,10 @@
 #   docker compose logs scheduler
 # After a change, apply it with: docker compose up -d --build scheduler
 
+# Every night at 3:30, back up the database into backups/, check the backup by
+# restoring it into a temporary database, and delete the old backups.
+30 3 * * * db-backup
+
 # Every night at 4:00, reload the original data: sales added or modified by
 # visitors are erased. Specific to the public demonstration.
 0 4 * * * demo-reprise-donnees

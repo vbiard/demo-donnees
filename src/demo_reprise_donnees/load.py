@@ -15,6 +15,7 @@ from demo_reprise_donnees.config import (
 from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
 
 SCHEMA_FILE = PROJECT_DIR / "db" / "schema.sql"
+OPERATIONS_FILE = PROJECT_DIR / "db" / "operations.sql"
 APP_FILE = PROJECT_DIR / "db" / "app.sql"
 TARGET_DIR = PROJECT_DIR / "data" / "target"
 REJECTS_FILE = "rejects.csv"
@@ -60,7 +61,7 @@ def to_target_model(df: pd.DataFrame) -> pd.DataFrame:
     return df.rename(columns=COLUMN_MAPPING)
 
 
-def _ensure_app_role(cursor: psycopg.Cursor) -> None:
+def ensure_app_role(cursor: psycopg.Cursor) -> None:
     """Create the application role if needed and set its password from .env."""
     cursor.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (APP_ROLE,))
     if cursor.fetchone() is None:
@@ -87,7 +88,8 @@ def load(
     """Recreate the target schema and load reference data, sales and rejects.
 
     The application layer (views, messages, privileges of the application
-    role) is recreated at the same time.
+    role) is recreated at the same time. The operations log (db/operations.sql)
+    is created if needed and kept.
 
     Everything runs in a single transaction: if any row breaks a database
     constraint, nothing is loaded. Rejects are also exported to CSV, as a
@@ -99,7 +101,8 @@ def load(
     with psycopg.connect(conninfo or database_conninfo()) as connection:
         with connection.cursor() as cursor:
             cursor.execute(SCHEMA_FILE.read_text())
-            _ensure_app_role(cursor)
+            ensure_app_role(cursor)
+            cursor.execute(OPERATIONS_FILE.read_text())
             cursor.execute(APP_FILE.read_text())
             _copy(
                 cursor,

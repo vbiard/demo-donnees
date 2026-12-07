@@ -190,3 +190,28 @@ Le déclencheur `sales_insert_limit` refuse les ajouts de ventes du rôle
 par une autre règle. Le chargement remet le compteur à zéro ; sur la démo
 hébergée, il a lieu chaque nuit. Les ventes chargées depuis la source ne sont
 pas concernées.
+
+# Journal des opérations
+
+Tables créées par [db/operations.sql](../db/operations.sql). Contrairement
+aux autres, elles ne sont pas recréées au chargement : leur historique est
+conservé. Elles ne sont pas incluses dans les sauvegardes, pour que la
+restauration d'une sauvegarde ne modifie pas l'historique.
+
+## `backup_log` : sauvegardes
+
+Une ligne par sauvegarde, écrite par la commande `db-backup` (voir la
+[procédure de sauvegarde](sauvegardes.md)). L'application peut la lire.
+
+| Colonne | Type | Obligatoire | Description |
+|---|---|:---:|---|
+| `backup_id` | entier | ✅ | Identifiant technique, généré par la base. |
+| `started_at` | date et heure | ✅ | Début de la sauvegarde. |
+| `duration_seconds` | décimal | ✅ | Durée de la sauvegarde et de sa vérification, en secondes. |
+| `file_name` | texte | | Fichier de sauvegarde, dans le dossier `backups/`. Vide si la sauvegarde a échoué. |
+| `size_bytes` | entier | | Taille du fichier, en octets. |
+| `sales_count` | entier | | Nombre de ventes au moment de la sauvegarde. |
+| `revenue` | décimal | | Chiffre d'affaires au moment de la sauvegarde. |
+| `succeeded` | booléen | ✅ | Vrai si la sauvegarde a réussi et si sa restauration dans une base temporaire a retrouvé les mêmes données. |
+| `message` | texte | ✅ | Résultat, en français, par exemple « Restauration vérifiée : 6 tables identiques, dont 9 064 ventes. » |
+| `removed_at` | date et heure | | Date de suppression du fichier par la règle de conservation. Vide tant qu'il est conservé. |
