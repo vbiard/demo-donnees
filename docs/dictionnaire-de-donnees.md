@@ -175,7 +175,8 @@ Vue sur l'ensemble des ventes, une seule ligne.
 L'application se connecte avec le rôle `cafe_app`, dont le mot de passe est
 défini dans `.env` (`APP_DB_PASSWORD`). Ce rôle peut :
 
-- lire les référentiels, les messages des règles, les vues et les ventes ;
+- lire les référentiels, les messages des règles, les vues, les ventes et le
+  journal des sauvegardes ;
 - ajouter des ventes et modifier leurs colonnes métier (article, quantité,
   prix, montant, moyen de paiement, lieu, date).
 

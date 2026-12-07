@@ -2,7 +2,6 @@
 --
 -- Views for the dashboards, readable messages for the database rules, and the
 -- privileges of the cafe_app role used by the Appsmith application.
--- Applied after db/operations.sql, whose log tables the application reads.
 -- The cafe_app role itself is created by the load (see load.py), because its
 -- password comes from the environment.
 
@@ -121,9 +120,6 @@ GRANT USAGE ON SCHEMA public TO cafe_app;
 GRANT SELECT ON menu_items, payment_methods, locations, constraint_messages TO cafe_app;
 GRANT SELECT ON sales_kpis, sales_by_month, sales_by_item,
     sales_by_payment_method, sales_by_location TO cafe_app;
-
--- Read access to the operations log (db/operations.sql).
-GRANT SELECT ON backup_log TO cafe_app;
 
 -- Sales can be read, added and modified, but not deleted. The identifiers
 -- (sale_id, source_transaction_id) cannot be written by the application.

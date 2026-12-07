@@ -121,6 +121,8 @@ def test_restore_brings_back_the_backed_up_data(loaded, tmp_path):
     saved = backups.backup(loaded, tmp_path)
     with psycopg.connect(loaded) as connection:
         connection.execute("DELETE FROM sales WHERE source_transaction_id = 'T1'")
+        # As on a new server, where the data was never loaded.
+        connection.execute("REVOKE SELECT ON backup_log FROM cafe_app")
 
     restored = backups.restore(saved.file, loaded, tmp_path)
 
@@ -134,3 +136,4 @@ def test_restore_brings_back_the_backed_up_data(loaded, tmp_path):
     with psycopg.connect(loaded) as connection:
         connection.execute("SET ROLE cafe_app")
         assert connection.execute("SELECT sales_count FROM sales_kpis").fetchone() == (2,)
+        assert connection.execute("SELECT count(*) FROM backup_log").fetchone() == (2,)
