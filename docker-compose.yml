@@ -1,3 +1,18 @@
+# Settings shared by the services built from the Dockerfile.
+x-tools: &tools
+  build: .
+  env_file: .env
+  environment:
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+    HOME: /tmp
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  volumes:
+    - ./data:/app/data
+  depends_on:
+    db:
+      condition: service_healthy
+
 services:
   db:
     image: postgres:18.7
@@ -31,22 +46,17 @@ services:
       db:
         condition: service_healthy
 
-  # One-off commands, run with `docker compose run --rm tools ...`:
-  # load the data (default command) or install the Appsmith application.
+  # One-off commands, run with `docker compose run --rm tools ...`: load the
+  # data (default command) or install the Appsmith application.
   tools:
-    build: .
+    <<: *tools
     profiles: ["tools"]
-    env_file: .env
-    environment:
-      POSTGRES_HOST: db
-      POSTGRES_PORT: "5432"
-      HOME: /tmp
-    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
-    volumes:
-      - ./data:/app/data
-    depends_on:
-      db:
-        condition: service_healthy
+
+  # Runs the scheduled jobs listed in scheduler/crontab.
+  scheduler:
+    <<: *tools
+    command: ["supercronic", "/app/scheduler/crontab"]
+    restart: unless-stopped
 
 volumes:
   pgdata:

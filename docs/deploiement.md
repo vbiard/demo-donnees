@@ -3,7 +3,8 @@
 Installation de la démo sur un serveur Linux, avec l'application Appsmith
 publiée sur un nom de domaine en HTTPS. Seul Docker est nécessaire sur le
 serveur : le chargement des données et l'installation de l'application
-s'exécutent dans un conteneur (service `tools` de `docker-compose.yml`).
+s'exécutent dans un conteneur (service `tools` de `docker-compose.yml`), et
+les tâches planifiées dans un autre (service `scheduler`).
 
 ## Prérequis
 
@@ -87,32 +88,50 @@ demo.example.com {
 
 Le proxy gère le certificat HTTPS. Les autres étapes sont identiques.
 
-## Réinitialisation nocturne des données
+## Tâches planifiées
 
-Les visiteurs peuvent ajouter et modifier des ventes. Pour remettre la base
-dans son état d'origine chaque nuit, ajouter cette ligne à la crontab de
-l'utilisateur (`crontab -e`), en adaptant le chemin :
+Le service `scheduler` exécute les tâches listées dans
+[scheduler/crontab](../scheduler/crontab), à l'heure du serveur. Il démarre
+avec les autres services (`docker compose up -d`) : aucune crontab n'est à
+configurer sur le serveur. Le résultat de chaque tâche est dans les journaux
+du service :
 
-```cron
-0 4 * * * cd /home/user/demo-reprise-donnees && docker compose run --rm tools >> reset.log 2>&1
+```bash
+docker compose logs scheduler
 ```
 
-La commande recrée les tables et recharge les données depuis le fichier déjà
-téléchargé dans `data/raw/`. Appsmith n'a pas besoin d'être redémarré.
+Après une modification de `scheduler/crontab`, reconstruire et redémarrer le
+service :
 
-Elle remet aussi à zéro la limite d'ajouts : l'application peut ajouter au
-plus 500 ventes entre deux chargements (voir le
+```bash
+docker compose up -d --build scheduler
+```
+
+### Réinitialisation nocturne des données
+
+Les visiteurs peuvent ajouter et modifier des ventes. Chaque nuit à 4 h, le
+service `scheduler` remet la base dans son état d'origine : il recrée les
+tables et recharge les données depuis le fichier déjà téléchargé dans
+`data/raw/`. Appsmith n'a pas besoin d'être redémarré.
+
+Le rechargement remet aussi à zéro la limite d'ajouts : l'application peut
+ajouter au plus 500 ventes entre deux chargements (voir le
 [dictionnaire de données](dictionnaire-de-donnees.md#limite-dajouts-de-ventes)).
 
 ## Mise à jour
 
 ```bash
 git pull
-docker compose build tools
+docker compose build
 docker compose up -d
 docker compose run --rm tools
 docker compose run --rm tools appsmith-setup --url http://appsmith --public-url https://demo.example.com
 ```
+
+Les versions précédentes de la démo lançaient la réinitialisation nocturne
+depuis la crontab de l'utilisateur. Elle est désormais faite par le service
+`scheduler` : supprimer la ligne `docker compose run --rm tools` de la crontab
+(`crontab -e`).
 
 Les versions de PostgreSQL et d'Appsmith sont fixées dans `docker-compose.yml`.
 Avant de changer de version d'Appsmith, consulter ses notes de version.

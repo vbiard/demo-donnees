@@ -159,8 +159,10 @@ docs/             # dictionnaire de données, règles qualité, documentation te
 notebooks/
     demo.ipynb    # le déroulé de la démo
 tests/            # tests pytest
-Dockerfile        # image du service tools, utilisée sur un serveur
-docker-compose.yml       # PostgreSQL, Appsmith et le service tools
+scheduler/
+    crontab       # tâches planifiées, exécutées par le service scheduler
+Dockerfile        # image des services tools et scheduler
+docker-compose.yml       # PostgreSQL, Appsmith et les services tools et scheduler
 docker-compose.prod.yml  # publication d'Appsmith en HTTPS sur un serveur
 docker-compose.proxy.yml # publication derrière un reverse proxy existant
 ```

@@ -1,0 +1,8 @@
+# Jobs run by the scheduler service (supercronic), in the server's time zone
+# (UTC on the hosted demo). Their output goes to the service logs:
+#   docker compose logs scheduler
+# After a change, apply it with: docker compose up -d --build scheduler
+
+# Every night at 4:00, reload the original data: sales added or modified by
+# visitors are erased. Specific to the public demonstration.
+0 4 * * * demo-reprise-donnees
