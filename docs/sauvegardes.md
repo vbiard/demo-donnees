@@ -42,6 +42,8 @@ place. Les durées se règlent dans
 
 ## Suivre les sauvegardes
 
+- La page **Sauvegardes** de l'application : dernière sauvegarde, résultat de
+  sa vérification, nombre de sauvegardes disponibles et historique.
 - Les journaux du service : `docker compose logs scheduler`. Une sauvegarde
   ou une vérification en échec y apparaît comme `job failed`.
 - La table `backup_log`, qui garde une ligne par sauvegarde, avec son

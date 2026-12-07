@@ -12,12 +12,14 @@
 Démonstration de la prestation
 [Données](https://valentinbiard.fr/prestations#%F0%9F%93%8A-donnees),
 présentée sur [valentinbiard.fr](https://valentinbiard.fr/demonstrations/donnees).
-Ce dépôt contient deux parties :
+Ce dépôt contient trois parties :
 
 1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
    documentation ;
 2. une application web construite sur cette base avec Appsmith : tableau de
-   bord, consultation et modification des ventes, saisie de nouvelles ventes.
+   bord, consultation et modification des ventes, saisie de nouvelles ventes ;
+3. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
+   par une restauration.
 
 ## Données source
 
@@ -59,7 +61,7 @@ Au total, 9 064 lignes (90,6 %) sont reprises dans la base.
 
 L'application est construite avec
 [Appsmith Community Edition](https://github.com/appsmithorg/appsmith), un
-outil open source sans limite de nombre d'utilisateurs. Elle comporte trois
+outil open source sans limite de nombre d'utilisateurs. Elle comporte quatre
 pages.
 
 [Ouvrir l'application de démonstration](https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7).
@@ -81,6 +83,9 @@ d'une vente ouvre un formulaire de modification.
 **Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
 sont proposés d'après le menu et la quantité.
 
+**Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
+historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
+
 Les règles de contrôle sont appliquées par la base de données, pas par
 l'application.
 Une saisie ou une modification qui ne les respecte pas est refusée, et
@@ -94,6 +99,27 @@ les moyens de paiement ou les lieux de vente.
 Les pages se modifient dans l'éditeur visuel d'Appsmith. L'application est
 enregistrée dans ce dépôt, ce qui permet de suivre ses modifications et de la
 réinstaller à l'identique sur un autre serveur.
+
+## Sauvegardes
+
+La base est sauvegardée automatiquement chaque nuit. Chaque sauvegarde est
+ensuite vérifiée : elle est restaurée dans une base temporaire, qui doit
+contenir le même nombre de lignes dans chaque table, le même chiffre
+d'affaires et les mêmes quantités. Chaque sauvegarde conservée a donc déjà été
+restaurée avec succès.
+
+- **Conservation** : toutes les sauvegardes des 7 derniers jours, puis une
+  par semaine pendant 4 semaines.
+- **Historique** : chaque sauvegarde et le résultat de sa vérification sont
+  enregistrés dans la base et affichés dans la page Sauvegardes de
+  l'application.
+- **Restauration** : une seule commande restaure une sauvegarde. Elle
+  sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en
+  arrière.
+
+Les tâches planifiées (sauvegarde, puis réinitialisation de la démo) sont
+définies dans le dépôt et lancées par un service Docker : rien n'est à
+configurer sur le serveur.
 
 ## Contenu du dépôt
 
@@ -111,6 +137,8 @@ Pour installer ou modifier la démo :
 |---|---|
 | [Documentation technique](docs/technique.md) | Installation, exécution et tests |
 | [Déploiement](docs/deploiement.md) | Installation sur un serveur |
+| [Sauvegardes](docs/sauvegardes.md) | Procédure de sauvegarde et de restauration |
+| [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde et de la réinitialisation |
 | [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base |
 | [Couche applicative](db/app.sql) | Calculs du tableau de bord, messages d'erreur et droits de l'application |
 | [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |

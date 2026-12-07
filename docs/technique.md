@@ -73,7 +73,10 @@ La base contient :
 - `sales` : les ventes reprises ;
 - `sales_rejects` : les lignes rejetées et leur motif, aussi exportées dans
   `data/target/rejects.csv` ;
-- `menu_items`, `payment_methods`, `locations` : les référentiels.
+- `menu_items`, `payment_methods`, `locations` : les référentiels ;
+- `backup_log` : l'historique des sauvegardes, créé par
+  [db/operations.sql](../db/operations.sql) et conservé d'un chargement à
+  l'autre.
 
 Le détail de chaque table est dans le [dictionnaire de données](dictionnaire-de-donnees.md).
 
@@ -90,6 +93,8 @@ chargement :
 - les droits du rôle `cafe_app` : lecture des ventes, des référentiels et
   des vues, ajout et modification des ventes. Il ne peut pas supprimer de
   vente ni modifier la référence source d'une vente reprise.
+
+La page Sauvegardes lit la table `backup_log`, en lecture seule.
 
 Dans Appsmith, chaque page contient ses requêtes SQL. Les pages Ventes et
 Nouvelle vente ont aussi un objet JavaScript (`SalesActions`,
@@ -117,6 +122,17 @@ uv run python -m json.tool --indent 2 --no-ensure-ascii \
 L'export ne contient aucun identifiant de connexion : ils sont renseignés par
 `appsmith-setup` à l'installation.
 
+## Sauvegardes
+
+Les commandes `db-backup` et `db-restore` sont décrites dans la
+[procédure de sauvegarde](sauvegardes.md). Elles utilisent `pg_dump` et
+`pg_restore`, dans une version au moins égale à celle du serveur
+(PostgreSQL 18). L'image du service `tools` les contient :
+
+```bash
+docker compose run --rm tools db-backup
+```
+
 ## Tests
 
 ```bash
@@ -132,11 +148,21 @@ Les tests couvrent :
 - les chiffres du README, sur le jeu réel ;
 - les vues, les messages et les droits du rôle `cafe_app` ;
 - l'export Appsmith : absence d'identifiants, écritures limitées à la table
-  `sales`, exécution des requêtes de lecture avec le rôle `cafe_app`.
+  `sales`, exécution des requêtes de lecture avec le rôle `cafe_app` ;
+- les sauvegardes : règle de conservation, vérification par restauration,
+  journal, restauration.
 
 Les tests qui utilisent la base travaillent sur une base de test séparée
 (`cafe_sales_test`), et sont ignorés si PostgreSQL n'est pas démarré. Ceux sur
 le jeu réel sont ignorés tant que les données n'ont pas été téléchargées.
+Ceux des sauvegardes sont ignorés si `pg_dump` n'est pas installé. Pour lancer
+tous les tests dans l'image du service `tools`, sans rien installer :
+
+```bash
+docker compose run --rm -v .:/src:ro -w /src \
+    -e UV_PROJECT_ENVIRONMENT=/tmp/venv -e UV_CACHE_DIR=/tmp/uv \
+    tools uv run --frozen pytest -p no:cacheprovider
+```
 
 ## Organisation du code
 
@@ -150,9 +176,11 @@ src/demo_reprise_donnees/
     load.py       # modèle cible, chargement PostgreSQL, export des rejets
     pipeline.py   # enchaînement complet, utilisé par la commande
     appsmith.py   # installation de l'application (commande appsmith-setup)
+    backup.py     # sauvegarde vérifiée et restauration (db-backup, db-restore)
 db/
     schema.sql    # schéma cible et règles métier
     app.sql       # vues, messages et droits utilisés par l'application
+    operations.sql  # journal des sauvegardes, conservé entre les chargements
 appsmith/
     ventes-du-cafe.json  # export de l'application Appsmith
 docs/             # dictionnaire de données, règles qualité, documentation technique, déploiement
