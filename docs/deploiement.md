@@ -127,11 +127,14 @@ ajouter au plus 500 ventes entre deux chargements (voir le
 
 ```bash
 git pull
-docker compose build
+docker compose build tools scheduler
 docker compose up -d
 docker compose run --rm tools
 docker compose run --rm tools appsmith-setup --url http://appsmith --public-url https://demo.example.com
 ```
+
+Le service `tools` n'étant lancé qu'à la demande, `docker compose build` seul
+ne le reconstruit pas : il faut le nommer.
 
 Les versions précédentes de la démo lançaient la réinitialisation nocturne
 depuis la crontab de l'utilisateur. Elle est désormais faite par le service
