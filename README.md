@@ -86,6 +86,8 @@ sont proposés d'après le menu et la quantité.
 **Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
 historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
 
+![Historique des sauvegardes](docs/images/sauvegardes.png)
+
 Les règles de contrôle sont appliquées par la base de données, pas par
 l'application.
 Une saisie ou une modification qui ne les respecte pas est refusée, et
