@@ -17,6 +17,10 @@
       {
         "id": "Nouvelle vente",
         "isDefault": false
+      },
+      {
+        "id": "Sauvegardes",
+        "isDefault": false
       }
     ],
     "publishedPages": [
@@ -30,6 +34,10 @@
       },
       {
         "id": "Nouvelle vente",
+        "isDefault": false
+      },
+      {
+        "id": "Sauvegardes",
         "isDefault": false
       }
     ],
@@ -5509,6 +5517,1700 @@
       },
       "gitSyncId": "Nouvelle vente_3afca4ec7e",
       "deleted": false
+    },
+    {
+      "unpublishedPage": {
+        "name": "Sauvegardes",
+        "slug": "sauvegardes",
+        "layouts": [
+          {
+            "viewMode": false,
+            "dsl": {
+              "widgetName": "MainContainer",
+              "backgroundColor": "none",
+              "rightColumn": 1224.0,
+              "snapColumns": 16.0,
+              "detachFromLayout": true,
+              "widgetId": "0",
+              "topRow": 0.0,
+              "bottomRow": 1050.0,
+              "containerStyle": "none",
+              "snapRows": 33.0,
+              "parentRowSpace": 1.0,
+              "type": "CANVAS_WIDGET",
+              "canExtend": true,
+              "version": 94.0,
+              "minHeight": 1050.0,
+              "dynamicTriggerPathList": [],
+              "parentColumnSpace": 1.0,
+              "dynamicBindingPathList": [],
+              "leftColumn": 0.0,
+              "children": [
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 6.0,
+                  "widgetName": "Title",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 1.0,
+                  "bottomRow": 6.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 40.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "Sauvegardes de la base",
+                  "key": "e28c49e502",
+                  "rightColumn": 40.0,
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "7d7cecf3a2",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "BOLD",
+                  "textColor": "#231F20",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 1.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "1.5rem",
+                  "minDynamicHeight": 4.0
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 13.0,
+                  "widgetName": "Help",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 6.0,
+                  "bottomRow": 13.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 64.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "Chaque nuit, la base de données est sauvegardée, puis la sauvegarde est vérifiée : elle est restaurée dans une base temporaire, qui doit contenir les mêmes données. Les sauvegardes des 7 derniers jours sont conservées, ainsi qu'une sauvegarde par semaine pendant 4 semaines. Heures de Paris.",
+                  "key": "5daad2829f",
+                  "rightColumn": 64.0,
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "b838e9882d",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#716E6E",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 6.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiLastBackup",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 16.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Dernière sauvegarde<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? GetLastBackup.data[0].started_label : '—'}}</span></div>",
+                  "key": "6cae68d2cc",
+                  "rightColumn": 16.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "2a539059be",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiLastCheck",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 32.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 16.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Vérification<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? (GetLastBackup.data[0].succeeded ? '✓ Réussie' : '✗ Échec') : '—'}}</span></div>",
+                  "key": "b12425f12e",
+                  "rightColumn": 32.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "2ab8c6edb9",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 16.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiAvailable",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 48.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 32.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Sauvegardes disponibles<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? GetLastBackup.data[0].available : '0'}}</span></div>",
+                  "key": "8dc4e06fce",
+                  "rightColumn": 48.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "f16207372a",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 32.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiSize",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 64.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 48.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Taille de la dernière<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] && GetLastBackup.data[0].size_label ? GetLastBackup.data[0].size_label : '—'}}</span></div>",
+                  "key": "04ff27f989",
+                  "rightColumn": 64.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "35fd90ba19",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 48.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+                  "borderColor": "#E0DEDE",
+                  "isVisibleDownload": false,
+                  "topRow": 25.0,
+                  "isSortable": false,
+                  "type": "TABLE_WIDGET_V2",
+                  "inlineEditingSaveOption": "ROW_LEVEL",
+                  "animateLoading": true,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "boxShadow"
+                    },
+                    {
+                      "key": "accentColor"
+                    },
+                    {
+                      "key": "childStylesheet.button.buttonColor"
+                    },
+                    {
+                      "key": "childStylesheet.button.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.menuButton.menuColor"
+                    },
+                    {
+                      "key": "childStylesheet.menuButton.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.iconButton.buttonColor"
+                    },
+                    {
+                      "key": "childStylesheet.iconButton.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.saveButtonColor"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.saveBorderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.discardButtonColor"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.discardBorderRadius"
+                    },
+                    {
+                      "key": "borderRadius"
+                    },
+                    {
+                      "key": "tableData"
+                    },
+                    {
+                      "key": "primaryColumns.started_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.result.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.result.textColor"
+                    },
+                    {
+                      "key": "primaryColumns.sales_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.revenue_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.size_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.file_name.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.status.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.message.computedValue"
+                    }
+                  ],
+                  "leftColumn": 0.0,
+                  "delimiter": ",",
+                  "customIsLoadingValue": "",
+                  "defaultSelectedRowIndex": 0.0,
+                  "flexVerticalAlignment": "start",
+                  "cachedTableData": {},
+                  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "isVisibleFilters": false,
+                  "isVisible": true,
+                  "enableClientSideSearch": false,
+                  "version": 2.0,
+                  "isLoading": false,
+                  "childStylesheet": {
+                    "button": {
+                      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "menuButton": {
+                      "menuColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "iconButton": {
+                      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "editActions": {
+                      "saveButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "saveBorderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "discardButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "discardBorderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}"
+                    }
+                  },
+                  "customIsLoading": false,
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "columnUpdatedAt": 1750753036558.0,
+                  "defaultSelectedRowIndices": [
+                    0.0
+                  ],
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 90.0,
+                  "widgetName": "BackupsTable",
+                  "defaultPageSize": 0.0,
+                  "columnOrder": [
+                    "started_label",
+                    "result",
+                    "sales_label",
+                    "revenue_label",
+                    "size_label",
+                    "file_name",
+                    "status",
+                    "message"
+                  ],
+                  "dynamicPropertyPathList": [
+                    {
+                      "key": "tableData"
+                    }
+                  ],
+                  "bottomRow": 90.0,
+                  "columnWidthMap": {
+                    "started_label": 125.0,
+                    "result": 110.0,
+                    "sales_label": 80.0,
+                    "revenue_label": 130.0,
+                    "size_label": 80.0,
+                    "file_name": 280.0,
+                    "status": 170.0,
+                    "message": 430.0
+                  },
+                  "parentRowSpace": 10.0,
+                  "mobileRightColumn": 64.0,
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "borderWidth": "1",
+                  "primaryColumns": {
+                    "started_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 0.0,
+                      "width": 125.0,
+                      "originalId": "started_label",
+                      "id": "started_label",
+                      "alias": "started_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Date",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"started_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "result": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 1.0,
+                      "width": 110.0,
+                      "originalId": "result",
+                      "id": "result",
+                      "alias": "result",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"succeeded\"] ? '#15803D' : '#B91C1C'))}}",
+                      "textSize": "0.875rem",
+                      "fontStyle": "BOLD",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Vérification",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"result\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "sales_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 2.0,
+                      "width": 80.0,
+                      "originalId": "sales_label",
+                      "id": "sales_label",
+                      "alias": "sales_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Ventes",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"sales_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "revenue_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 3.0,
+                      "width": 130.0,
+                      "originalId": "revenue_label",
+                      "id": "revenue_label",
+                      "alias": "revenue_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Chiffre d'affaires",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"revenue_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "size_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 4.0,
+                      "width": 80.0,
+                      "originalId": "size_label",
+                      "id": "size_label",
+                      "alias": "size_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Taille",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"size_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "file_name": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 5.0,
+                      "width": 280.0,
+                      "originalId": "file_name",
+                      "id": "file_name",
+                      "alias": "file_name",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Fichier",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"file_name\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "status": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 6.0,
+                      "width": 170.0,
+                      "originalId": "status",
+                      "id": "status",
+                      "alias": "status",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Disponibilité",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"status\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "message": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 7.0,
+                      "width": 430.0,
+                      "originalId": "message",
+                      "id": "message",
+                      "alias": "message",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Détail",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"message\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    }
+                  },
+                  "key": "d7169e3336",
+                  "canFreezeColumn": true,
+                  "endOfData": false,
+                  "rightColumn": 64.0,
+                  "textSize": "0.875rem",
+                  "widgetId": "8718a4d80b",
+                  "minWidth": 450.0,
+                  "tableData": "{{GetBackups.data}}",
+                  "label": "BackupsTable",
+                  "searchKey": "",
+                  "parentId": "0",
+                  "serverSidePaginationEnabled": false,
+                  "renderMode": "CANVAS",
+                  "mobileTopRow": 25.0,
+                  "horizontalAlignment": "LEFT",
+                  "isVisibleSearch": false,
+                  "responsiveBehavior": "fill",
+                  "mobileLeftColumn": 0.0,
+                  "isVisiblePagination": true,
+                  "verticalAlignment": "CENTER"
+                }
+              ]
+            },
+            "layoutOnLoadActions": [
+              [
+                {
+                  "id": "Sauvegardes_GetBackups",
+                  "name": "GetBackups",
+                  "confirmBeforeExecute": false,
+                  "pluginType": "DB",
+                  "jsonPathKeys": [],
+                  "timeoutInMillisecond": 10000.0
+                },
+                {
+                  "id": "Sauvegardes_GetLastBackup",
+                  "name": "GetLastBackup",
+                  "confirmBeforeExecute": false,
+                  "pluginType": "DB",
+                  "jsonPathKeys": [],
+                  "timeoutInMillisecond": 10000.0
+                }
+              ]
+            ],
+            "layoutOnLoadActionErrors": [],
+            "validOnPageLoadActions": true,
+            "id": "Sauvegardes",
+            "deleted": false,
+            "policies": [],
+            "userPermissions": []
+          }
+        ],
+        "userPermissions": [],
+        "policyMap": {}
+      },
+      "publishedPage": {
+        "name": "Sauvegardes",
+        "slug": "sauvegardes",
+        "layouts": [
+          {
+            "viewMode": false,
+            "dsl": {
+              "widgetName": "MainContainer",
+              "backgroundColor": "none",
+              "rightColumn": 1224.0,
+              "snapColumns": 16.0,
+              "detachFromLayout": true,
+              "widgetId": "0",
+              "topRow": 0.0,
+              "bottomRow": 1050.0,
+              "containerStyle": "none",
+              "snapRows": 33.0,
+              "parentRowSpace": 1.0,
+              "type": "CANVAS_WIDGET",
+              "canExtend": true,
+              "version": 94.0,
+              "minHeight": 1050.0,
+              "dynamicTriggerPathList": [],
+              "parentColumnSpace": 1.0,
+              "dynamicBindingPathList": [],
+              "leftColumn": 0.0,
+              "children": [
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 6.0,
+                  "widgetName": "Title",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 1.0,
+                  "bottomRow": 6.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 40.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "Sauvegardes de la base",
+                  "key": "e28c49e502",
+                  "rightColumn": 40.0,
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "7d7cecf3a2",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "BOLD",
+                  "textColor": "#231F20",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 1.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "1.5rem",
+                  "minDynamicHeight": 4.0
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 13.0,
+                  "widgetName": "Help",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 6.0,
+                  "bottomRow": 13.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 64.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "Chaque nuit, la base de données est sauvegardée, puis la sauvegarde est vérifiée : elle est restaurée dans une base temporaire, qui doit contenir les mêmes données. Les sauvegardes des 7 derniers jours sont conservées, ainsi qu'une sauvegarde par semaine pendant 4 semaines. Heures de Paris.",
+                  "key": "5daad2829f",
+                  "rightColumn": 64.0,
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "b838e9882d",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#716E6E",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 6.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiLastBackup",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 16.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 0.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Dernière sauvegarde<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? GetLastBackup.data[0].started_label : '—'}}</span></div>",
+                  "key": "6cae68d2cc",
+                  "rightColumn": 16.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "2a539059be",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 0.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiLastCheck",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 32.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 16.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Vérification<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? (GetLastBackup.data[0].succeeded ? '✓ Réussie' : '✗ Échec') : '—'}}</span></div>",
+                  "key": "b12425f12e",
+                  "rightColumn": 32.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "2ab8c6edb9",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 16.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiAvailable",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 48.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 32.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Sauvegardes disponibles<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] ? GetLastBackup.data[0].available : '0'}}</span></div>",
+                  "key": "8dc4e06fce",
+                  "rightColumn": 48.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "f16207372a",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 32.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 23.0,
+                  "widgetName": "KpiSize",
+                  "borderColor": "#E0DEDE",
+                  "dynamicPropertyPathList": [],
+                  "topRow": 14.0,
+                  "bottomRow": 23.0,
+                  "parentRowSpace": 10.0,
+                  "type": "TEXT_WIDGET",
+                  "mobileRightColumn": 64.0,
+                  "animateLoading": true,
+                  "overflow": "NONE",
+                  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "leftColumn": 48.0,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "fontFamily"
+                    },
+                    {
+                      "key": "truncateButtonColor"
+                    },
+                    {
+                      "key": "text"
+                    },
+                    {
+                      "key": "borderRadius"
+                    }
+                  ],
+                  "shouldTruncate": false,
+                  "borderWidth": "1",
+                  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "text": "<div style='padding:0 16px'>Taille de la dernière<br><span style='font-size:26px;font-weight:600'>{{GetLastBackup.data[0] && GetLastBackup.data[0].size_label ? GetLastBackup.data[0].size_label : '—'}}</span></div>",
+                  "key": "04ff27f989",
+                  "rightColumn": 64.0,
+                  "backgroundColor": "#FFFFFF",
+                  "textAlign": "LEFT",
+                  "dynamicHeight": "FIXED",
+                  "widgetId": "35fd90ba19",
+                  "minWidth": 450.0,
+                  "isVisible": true,
+                  "fontStyle": "",
+                  "textColor": "#4B4848",
+                  "version": 1.0,
+                  "parentId": "0",
+                  "renderMode": "CANVAS",
+                  "isLoading": false,
+                  "mobileTopRow": 14.0,
+                  "responsiveBehavior": "fill",
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "mobileLeftColumn": 48.0,
+                  "maxDynamicHeight": 9000.0,
+                  "fontSize": "0.875rem",
+                  "minDynamicHeight": 4.0,
+                  "verticalAlignment": "CENTER"
+                },
+                {
+                  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+                  "borderColor": "#E0DEDE",
+                  "isVisibleDownload": false,
+                  "topRow": 25.0,
+                  "isSortable": false,
+                  "type": "TABLE_WIDGET_V2",
+                  "inlineEditingSaveOption": "ROW_LEVEL",
+                  "animateLoading": true,
+                  "dynamicBindingPathList": [
+                    {
+                      "key": "boxShadow"
+                    },
+                    {
+                      "key": "accentColor"
+                    },
+                    {
+                      "key": "childStylesheet.button.buttonColor"
+                    },
+                    {
+                      "key": "childStylesheet.button.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.menuButton.menuColor"
+                    },
+                    {
+                      "key": "childStylesheet.menuButton.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.iconButton.buttonColor"
+                    },
+                    {
+                      "key": "childStylesheet.iconButton.borderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.saveButtonColor"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.saveBorderRadius"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.discardButtonColor"
+                    },
+                    {
+                      "key": "childStylesheet.editActions.discardBorderRadius"
+                    },
+                    {
+                      "key": "borderRadius"
+                    },
+                    {
+                      "key": "tableData"
+                    },
+                    {
+                      "key": "primaryColumns.started_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.result.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.result.textColor"
+                    },
+                    {
+                      "key": "primaryColumns.sales_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.revenue_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.size_label.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.file_name.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.status.computedValue"
+                    },
+                    {
+                      "key": "primaryColumns.message.computedValue"
+                    }
+                  ],
+                  "leftColumn": 0.0,
+                  "delimiter": ",",
+                  "customIsLoadingValue": "",
+                  "defaultSelectedRowIndex": 0.0,
+                  "flexVerticalAlignment": "start",
+                  "cachedTableData": {},
+                  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+                  "isVisibleFilters": false,
+                  "isVisible": true,
+                  "enableClientSideSearch": false,
+                  "version": 2.0,
+                  "isLoading": false,
+                  "childStylesheet": {
+                    "button": {
+                      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "menuButton": {
+                      "menuColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "iconButton": {
+                      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "boxShadow": "none"
+                    },
+                    "editActions": {
+                      "saveButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "saveBorderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                      "discardButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+                      "discardBorderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}"
+                    }
+                  },
+                  "customIsLoading": false,
+                  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+                  "columnUpdatedAt": 1750753036558.0,
+                  "defaultSelectedRowIndices": [
+                    0.0
+                  ],
+                  "needsErrorInfo": false,
+                  "mobileBottomRow": 90.0,
+                  "widgetName": "BackupsTable",
+                  "defaultPageSize": 0.0,
+                  "columnOrder": [
+                    "started_label",
+                    "result",
+                    "sales_label",
+                    "revenue_label",
+                    "size_label",
+                    "file_name",
+                    "status",
+                    "message"
+                  ],
+                  "dynamicPropertyPathList": [
+                    {
+                      "key": "tableData"
+                    }
+                  ],
+                  "bottomRow": 90.0,
+                  "columnWidthMap": {
+                    "started_label": 125.0,
+                    "result": 110.0,
+                    "sales_label": 80.0,
+                    "revenue_label": 130.0,
+                    "size_label": 80.0,
+                    "file_name": 280.0,
+                    "status": 170.0,
+                    "message": 430.0
+                  },
+                  "parentRowSpace": 10.0,
+                  "mobileRightColumn": 64.0,
+                  "parentColumnSpace": 17.15625,
+                  "dynamicTriggerPathList": [],
+                  "borderWidth": "1",
+                  "primaryColumns": {
+                    "started_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 0.0,
+                      "width": 125.0,
+                      "originalId": "started_label",
+                      "id": "started_label",
+                      "alias": "started_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Date",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"started_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "result": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 1.0,
+                      "width": 110.0,
+                      "originalId": "result",
+                      "id": "result",
+                      "alias": "result",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"succeeded\"] ? '#15803D' : '#B91C1C'))}}",
+                      "textSize": "0.875rem",
+                      "fontStyle": "BOLD",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Vérification",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"result\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "sales_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 2.0,
+                      "width": 80.0,
+                      "originalId": "sales_label",
+                      "id": "sales_label",
+                      "alias": "sales_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Ventes",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"sales_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "revenue_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 3.0,
+                      "width": 130.0,
+                      "originalId": "revenue_label",
+                      "id": "revenue_label",
+                      "alias": "revenue_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Chiffre d'affaires",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"revenue_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "size_label": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 4.0,
+                      "width": 80.0,
+                      "originalId": "size_label",
+                      "id": "size_label",
+                      "alias": "size_label",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Taille",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"size_label\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "file_name": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 5.0,
+                      "width": 280.0,
+                      "originalId": "file_name",
+                      "id": "file_name",
+                      "alias": "file_name",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Fichier",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"file_name\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "status": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 6.0,
+                      "width": 170.0,
+                      "originalId": "status",
+                      "id": "status",
+                      "alias": "status",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Disponibilité",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"status\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    },
+                    "message": {
+                      "allowCellWrapping": false,
+                      "allowSameOptionsInNewRow": true,
+                      "index": 7.0,
+                      "width": 430.0,
+                      "originalId": "message",
+                      "id": "message",
+                      "alias": "message",
+                      "horizontalAlignment": "LEFT",
+                      "verticalAlignment": "CENTER",
+                      "columnType": "text",
+                      "textColor": "",
+                      "textSize": "0.875rem",
+                      "fontStyle": "",
+                      "enableFilter": true,
+                      "enableSort": true,
+                      "isVisible": true,
+                      "isDisabled": false,
+                      "isCellEditable": false,
+                      "isEditable": false,
+                      "isCellVisible": true,
+                      "isDerived": false,
+                      "label": "Détail",
+                      "isSaveVisible": true,
+                      "isDiscardVisible": true,
+                      "computedValue": "{{BackupsTable.processedTableData.map((currentRow, currentIndex) => ( currentRow[\"message\"]))}}",
+                      "sticky": "",
+                      "validation": {},
+                      "currencyCode": "USD",
+                      "decimals": 0.0,
+                      "thousandSeparator": true,
+                      "notation": "standard",
+                      "cellBackground": ""
+                    }
+                  },
+                  "key": "d7169e3336",
+                  "canFreezeColumn": true,
+                  "endOfData": false,
+                  "rightColumn": 64.0,
+                  "textSize": "0.875rem",
+                  "widgetId": "8718a4d80b",
+                  "minWidth": 450.0,
+                  "tableData": "{{GetBackups.data}}",
+                  "label": "BackupsTable",
+                  "searchKey": "",
+                  "parentId": "0",
+                  "serverSidePaginationEnabled": false,
+                  "renderMode": "CANVAS",
+                  "mobileTopRow": 25.0,
+                  "horizontalAlignment": "LEFT",
+                  "isVisibleSearch": false,
+                  "responsiveBehavior": "fill",
+                  "mobileLeftColumn": 0.0,
+                  "isVisiblePagination": true,
+                  "verticalAlignment": "CENTER"
+                }
+              ]
+            },
+            "layoutOnLoadActions": [
+              [
+                {
+                  "id": "Sauvegardes_GetBackups",
+                  "name": "GetBackups",
+                  "confirmBeforeExecute": false,
+                  "pluginType": "DB",
+                  "jsonPathKeys": [],
+                  "timeoutInMillisecond": 10000.0
+                },
+                {
+                  "id": "Sauvegardes_GetLastBackup",
+                  "name": "GetLastBackup",
+                  "confirmBeforeExecute": false,
+                  "pluginType": "DB",
+                  "jsonPathKeys": [],
+                  "timeoutInMillisecond": 10000.0
+                }
+              ]
+            ],
+            "layoutOnLoadActionErrors": [],
+            "validOnPageLoadActions": true,
+            "id": "Sauvegardes",
+            "deleted": false,
+            "policies": [],
+            "userPermissions": []
+          }
+        ],
+        "userPermissions": [],
+        "policyMap": {}
+      },
+      "gitSyncId": "Sauvegardes_16d7b8ad24",
+      "deleted": false
     }
   ],
   "actionList": [
@@ -7363,6 +9065,172 @@
       },
       "gitSyncId": "6b11a95923295ada089d24aa_d1c5129a-2c3e-4cf6-a7a3-57cb70f2e4b2",
       "id": "Nouvelle vente_NewSaleActions.create",
+      "deleted": false
+    },
+    {
+      "pluginType": "DB",
+      "pluginId": "postgres-plugin",
+      "unpublishedAction": {
+        "name": "GetLastBackup",
+        "datasource": {
+          "name": "CafeSales",
+          "pluginId": "postgres-plugin",
+          "messages": [],
+          "isAutoGenerated": false,
+          "id": "CafeSales",
+          "deleted": false,
+          "policyMap": {},
+          "policies": [],
+          "userPermissions": []
+        },
+        "pageId": "Sauvegardes",
+        "actionConfiguration": {
+          "timeoutInMillisecond": 10000.0,
+          "paginationType": "NONE",
+          "encodeParamsToggle": true,
+          "body": "SELECT to_char(started_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY \"à\" HH24:MI') AS started_label,\n       succeeded,\n       replace(to_char(size_bytes / 1024.0, 'FM999,990'), ',', ' ') || ' Ko' AS size_label,\n       (SELECT count(*) FROM backup_log WHERE succeeded AND removed_at IS NULL) AS available\nFROM backup_log\nORDER BY started_at DESC\nLIMIT 1;",
+          "selfReferencingDataPaths": [],
+          "pluginSpecifiedTemplates": [
+            {
+              "value": true
+            }
+          ]
+        },
+        "runBehaviour": "ON_PAGE_LOAD",
+        "dynamicBindingPathList": [],
+        "isValid": true,
+        "invalids": [],
+        "messages": [],
+        "jsonPathKeys": [],
+        "userSetOnLoad": true,
+        "confirmBeforeExecute": false,
+        "policyMap": {},
+        "userPermissions": [],
+        "createdAt": "2026-12-03T17:39:37Z"
+      },
+      "publishedAction": {
+        "name": "GetLastBackup",
+        "datasource": {
+          "name": "CafeSales",
+          "pluginId": "postgres-plugin",
+          "messages": [],
+          "isAutoGenerated": false,
+          "id": "CafeSales",
+          "deleted": false,
+          "policyMap": {},
+          "policies": [],
+          "userPermissions": []
+        },
+        "pageId": "Sauvegardes",
+        "actionConfiguration": {
+          "timeoutInMillisecond": 10000.0,
+          "paginationType": "NONE",
+          "encodeParamsToggle": true,
+          "body": "SELECT to_char(started_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY \"à\" HH24:MI') AS started_label,\n       succeeded,\n       replace(to_char(size_bytes / 1024.0, 'FM999,990'), ',', ' ') || ' Ko' AS size_label,\n       (SELECT count(*) FROM backup_log WHERE succeeded AND removed_at IS NULL) AS available\nFROM backup_log\nORDER BY started_at DESC\nLIMIT 1;",
+          "selfReferencingDataPaths": [],
+          "pluginSpecifiedTemplates": [
+            {
+              "value": true
+            }
+          ]
+        },
+        "runBehaviour": "ON_PAGE_LOAD",
+        "dynamicBindingPathList": [],
+        "isValid": true,
+        "invalids": [],
+        "messages": [],
+        "jsonPathKeys": [],
+        "userSetOnLoad": true,
+        "confirmBeforeExecute": false,
+        "policyMap": {},
+        "userPermissions": [],
+        "createdAt": "2026-12-03T17:39:37Z"
+      },
+      "gitSyncId": "6b11a95923295ada089d24aa_76182ef6-177c-47e3-8b5e-1911c4beaca8",
+      "id": "Sauvegardes_GetLastBackup",
+      "deleted": false
+    },
+    {
+      "pluginType": "DB",
+      "pluginId": "postgres-plugin",
+      "unpublishedAction": {
+        "name": "GetBackups",
+        "datasource": {
+          "name": "CafeSales",
+          "pluginId": "postgres-plugin",
+          "messages": [],
+          "isAutoGenerated": false,
+          "id": "CafeSales",
+          "deleted": false,
+          "policyMap": {},
+          "policies": [],
+          "userPermissions": []
+        },
+        "pageId": "Sauvegardes",
+        "actionConfiguration": {
+          "timeoutInMillisecond": 10000.0,
+          "paginationType": "NONE",
+          "encodeParamsToggle": true,
+          "body": "SELECT to_char(started_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY HH24:MI') AS started_label,\n       succeeded,\n       CASE WHEN succeeded THEN '✓ Réussie' ELSE '✗ Échec' END AS result,\n       replace(to_char(sales_count, 'FM999,990'), ',', ' ') AS sales_label,\n       translate(to_char(revenue, 'FM999,999,990.00'), ',.', ' ,') AS revenue_label,\n       replace(to_char(size_bytes / 1024.0, 'FM999,990'), ',', ' ') || ' Ko' AS size_label,\n       file_name,\n       CASE\n           WHEN file_name IS NULL THEN ''\n           WHEN removed_at IS NOT NULL\n               THEN 'Supprimée le ' || to_char(removed_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY')\n           WHEN succeeded THEN 'Disponible'\n           ELSE 'Conservée, non vérifiée'\n       END AS status,\n       message\nFROM backup_log\nORDER BY started_at DESC\nLIMIT 500;",
+          "selfReferencingDataPaths": [],
+          "pluginSpecifiedTemplates": [
+            {
+              "value": true
+            }
+          ]
+        },
+        "runBehaviour": "ON_PAGE_LOAD",
+        "dynamicBindingPathList": [],
+        "isValid": true,
+        "invalids": [],
+        "messages": [],
+        "jsonPathKeys": [],
+        "userSetOnLoad": true,
+        "confirmBeforeExecute": false,
+        "policyMap": {},
+        "userPermissions": [],
+        "createdAt": "2026-12-03T17:39:37Z"
+      },
+      "publishedAction": {
+        "name": "GetBackups",
+        "datasource": {
+          "name": "CafeSales",
+          "pluginId": "postgres-plugin",
+          "messages": [],
+          "isAutoGenerated": false,
+          "id": "CafeSales",
+          "deleted": false,
+          "policyMap": {},
+          "policies": [],
+          "userPermissions": []
+        },
+        "pageId": "Sauvegardes",
+        "actionConfiguration": {
+          "timeoutInMillisecond": 10000.0,
+          "paginationType": "NONE",
+          "encodeParamsToggle": true,
+          "body": "SELECT to_char(started_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY HH24:MI') AS started_label,\n       succeeded,\n       CASE WHEN succeeded THEN '✓ Réussie' ELSE '✗ Échec' END AS result,\n       replace(to_char(sales_count, 'FM999,990'), ',', ' ') AS sales_label,\n       translate(to_char(revenue, 'FM999,999,990.00'), ',.', ' ,') AS revenue_label,\n       replace(to_char(size_bytes / 1024.0, 'FM999,990'), ',', ' ') || ' Ko' AS size_label,\n       file_name,\n       CASE\n           WHEN file_name IS NULL THEN ''\n           WHEN removed_at IS NOT NULL\n               THEN 'Supprimée le ' || to_char(removed_at AT TIME ZONE 'Europe/Paris', 'DD/MM/YYYY')\n           WHEN succeeded THEN 'Disponible'\n           ELSE 'Conservée, non vérifiée'\n       END AS status,\n       message\nFROM backup_log\nORDER BY started_at DESC\nLIMIT 500;",
+          "selfReferencingDataPaths": [],
+          "pluginSpecifiedTemplates": [
+            {
+              "value": true
+            }
+          ]
+        },
+        "runBehaviour": "ON_PAGE_LOAD",
+        "dynamicBindingPathList": [],
+        "isValid": true,
+        "invalids": [],
+        "messages": [],
+        "jsonPathKeys": [],
+        "userSetOnLoad": true,
+        "confirmBeforeExecute": false,
+        "policyMap": {},
+        "userPermissions": [],
+        "createdAt": "2026-12-03T17:39:37Z"
+      },
+      "gitSyncId": "6b11a95923295ada089d24aa_3bfbea5a-772c-4c91-a748-3b121de987e2",
+      "id": "Sauvegardes_GetBackups",
       "deleted": false
     }
   ],

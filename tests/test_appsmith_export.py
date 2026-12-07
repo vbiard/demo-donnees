@@ -20,9 +20,9 @@ QUERIES = [
 ]
 
 
-def test_export_contains_the_three_pages():
+def test_export_contains_the_pages():
     pages = [page["unpublishedPage"]["name"] for page in EXPORT["pageList"]]
-    assert pages == ["Tableau de bord", "Ventes", "Nouvelle vente"]
+    assert pages == ["Tableau de bord", "Ventes", "Nouvelle vente", "Sauvegardes"]
 
 
 def test_export_contains_no_credentials():
