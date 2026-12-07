@@ -1,4 +1,4 @@
-# Reprise de données : ventes d'un café
+# Données d'un café : reprise, import automatique et sauvegardes
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org)
@@ -17,7 +17,8 @@ Ce dépôt contient quatre parties :
 1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
    documentation ;
 2. une application web construite sur cette base avec Appsmith : tableau de
-   bord, consultation et modification des ventes, saisie de nouvelles ventes ;
+   bord, consultation et modification des ventes, saisie de nouvelles ventes,
+   suivi des sauvegardes et des imports ;
 3. l'import automatique des ventes exportées chaque jour par le logiciel de
    caisse ;
 4. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
@@ -67,8 +68,10 @@ outil open source sans limite de nombre d'utilisateurs. Elle comporte cinq
 pages.
 
 [Ouvrir l'application de démonstration](https://appsmith.valentinbiard.fr/app/ventes-du-cafe/tableau-de-bord-6b12f17b309e562a806f58a7).
-Elle est accessible sans compte. Les ventes ajoutées ou modifiées sont
-effacées chaque nuit, lorsque les données d'origine sont rechargées.
+Elle est accessible sans compte. Chaque nuit, les données d'origine sont
+rechargées, ce qui efface les ventes ajoutées ou modifiées, puis les ventes du
+jour de la caisse sont importées. L'application affiche donc les 9 064 ventes
+reprises et celles du dernier import.
 
 **Tableau de bord** : nombre de ventes, chiffre d'affaires, montant moyen
 d'une vente et articles vendus, puis chiffre d'affaires par mois et par
@@ -85,16 +88,16 @@ d'une vente ouvre un formulaire de modification.
 **Nouvelle vente** : formulaire de saisie. Le prix unitaire et le montant
 sont proposés d'après le menu et la quantité.
 
+**Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
+historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
+
+![Historique des sauvegardes](docs/images/sauvegardes.png)
+
 **Imports** : dernier import des ventes de la caisse, historique des
 fichiers importés et lignes écartées, avec leur motif (voir
 [Import quotidien](#import-quotidien)).
 
 ![Imports des ventes de la caisse](docs/images/imports.png)
-
-**Sauvegardes** : dernière sauvegarde, résultat de sa vérification et
-historique des sauvegardes (voir [Sauvegardes](#sauvegardes)).
-
-![Historique des sauvegardes](docs/images/sauvegardes.png)
 
 Les règles de contrôle sont appliquées par la base de données, pas par
 l'application.
@@ -129,7 +132,9 @@ Le fichier est importé automatiquement :
 
 Sur la démo, la caisse est simulée : elle produit chaque jour un fichier
 d'environ 30 ventes, avec quelques valeurs invalides et parfois une vente en
-double.
+double. Par exemple, le fichier du 6 décembre compte 36 lignes : 33 sont
+chargées, dont 6 après correction, 2 sont rejetées (date ou article
+manquant) et 1 doublon est écarté.
 
 ## Sauvegardes
 
@@ -148,9 +153,18 @@ restaurée avec succès.
   sauvegarde d'abord l'état actuel de la base, pour pouvoir revenir en
   arrière.
 
-Les tâches planifiées (sauvegarde, réinitialisation de la démo, import) sont
-définies dans le dépôt et lancées par un service Docker : rien n'est à
-configurer sur le serveur.
+## Déroulé de la nuit
+
+| Heure (UTC) | Tâche |
+|---|---|
+| 3 h 30 | Sauvegarde de la base, puis vérification par restauration |
+| 4 h 00 | Réinitialisation de la démo : rechargement des données d'origine |
+| 4 h 10 | Export des ventes du jour par la caisse simulée |
+| 4 h 15 | Import du fichier de la caisse |
+
+Ces tâches sont définies dans le dépôt
+([scheduler/crontab](scheduler/crontab)) et lancées par un service Docker :
+rien n'est à configurer sur le serveur.
 
 ## Contenu du dépôt
 
@@ -173,6 +187,7 @@ Pour installer ou modifier la démo :
 | [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde, de la réinitialisation et de l'import |
 | [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base |
 | [Couche applicative](db/app.sql) | Calculs du tableau de bord, messages d'erreur et droits de l'application |
+| [Journaux](db/operations.sql) | Historique des imports et des sauvegardes, conservé d'une nuit à l'autre |
 | [Application Appsmith](appsmith/ventes-du-cafe.json) | Export de l'application, importable dans Appsmith |
 
 ## Contact
