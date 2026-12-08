@@ -72,7 +72,7 @@ def parse_month(value: str) -> date:
     try:
         return date.fromisoformat(f"{value}-01")
     except ValueError:
-        raise argparse.ArgumentTypeError(f"mois attendu au format AAAA-MM : {value}") from None
+        raise argparse.ArgumentTypeError(f"expected a month as YYYY-MM: {value}") from None
 
 
 def month_label(month: date) -> str:
