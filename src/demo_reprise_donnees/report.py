@@ -46,7 +46,9 @@ MONTH_NAMES = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
                "août", "septembre", "octobre", "novembre", "décembre"]
 DAY_NAMES = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
-ACCENT = "#1f5f5b"
+ACCENT = "#1b64be"  # titles, rules and table headers
+SERIES = "#257de0"  # bars
+WEEKEND = "#f47230"  # bars of Saturdays and Sundays
 GRID = "#e3e6e8"
 TEXT = "#4a5257"
 
@@ -245,7 +247,7 @@ def revenue_by_day_chart(report: Report) -> str:
     with plt.rc_context(_chart_style()):
         figure, axes = plt.subplots(figsize=(7.1, 2.0), layout="constrained")
         days = [day.day for day in report.by_day.index]
-        colors = [ACCENT if day.weekday() < 5 else "#8fb3ae" for day in report.by_day.index]
+        colors = [SERIES if day.weekday() < 5 else WEEKEND for day in report.by_day.index]
         axes.bar(days, report.by_day["revenue"], color=colors, width=0.72)
         axes.set_xticks([1, 5, 10, 15, 20, 25, days[-1]])
         axes.set_xlim(0.3, days[-1] + 0.7)
@@ -258,7 +260,7 @@ def revenue_by_item_chart(report: Report) -> str:
     table = report.by_item.iloc[::-1]
     with plt.rc_context(_chart_style()):
         figure, axes = plt.subplots(figsize=(3.4, 2.55), layout="constrained")
-        bars = axes.barh(table.index, table["revenue"], color=ACCENT, height=0.66)
+        bars = axes.barh(table.index, table["revenue"], color=SERIES, height=0.66)
         axes.bar_label(bars, labels=[fr_number(value) for value in table["revenue"]], padding=3, fontsize=7.5)
         axes.set_xlim(0, max(table["revenue"].max(), 1) * 1.2)
         axes.xaxis.set_visible(False)
