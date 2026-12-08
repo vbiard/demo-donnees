@@ -1,10 +1,13 @@
 # Image of the tools and scheduler services: loads the data, installs the
-# Appsmith application, backs up the database and runs the scheduled jobs,
-# without installing Python on the host. See docs/deploiement.md.
+# Appsmith application, backs up the database, writes the monthly reports and
+# runs the scheduled jobs, without installing Python on the host. See
+# docs/deploiement.md.
 FROM astral/uv:0.13.12-python3.15-trixie-slim
 
 # PostgreSQL client tools (pg_dump, pg_restore), from the PostgreSQL
 # repository: pg_dump must be at least as recent as the server.
+# Pango, HarfBuzz and the Inter font: text layout of the PDF reports
+# (WeasyPrint).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && install -d /usr/share/postgresql-common/pgdg \
@@ -14,6 +17,7 @@ RUN apt-get update \
         > /etc/apt/sources.list.d/pgdg.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client-18 \
+        libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-inter \
     && rm -rf /var/lib/apt/lists/*
 
 # Supercronic: cron for containers, runs the jobs listed in scheduler/crontab.

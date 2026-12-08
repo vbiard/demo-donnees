@@ -11,6 +11,7 @@ x-tools: &tools
     - ./data:/app/data
     - ./backups:/app/backups
     - ./imports:/app/imports
+    - ./reports:/app/reports
   depends_on:
     db:
       condition: service_healthy

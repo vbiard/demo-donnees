@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 14mm;
+    @bottom-left {
+      content: "Généré automatiquement le {{ report.generated_at.strftime('%d/%m/%Y à %H:%M') }}";
+      font: 7pt Inter, sans-serif; color: #7b8489;
+    }
+    @bottom-right {
+      content: "Chiffres calculés sur les ventes enregistrées dans la base";
+      font: 7pt Inter, sans-serif; color: #7b8489;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9pt/1.4 Inter, sans-serif; color: #1d2327; }
+  h1, h2, p { margin: 0; }
+
+  header { border-bottom: 2px solid #1f5f5b; padding-bottom: 5mm; margin-bottom: 6mm; }
+  .eyebrow { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.08em;
+             text-transform: uppercase; color: #1f5f5b; }
+  h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.01em; margin-top: 1.5mm; }
+  .period { color: #4a5257; margin-top: 1mm; }
+
+  .kpis { display: flex; gap: 4mm; margin-bottom: 6mm; }
+  .kpi { flex: 1; background: #f3f6f6; border-radius: 2mm; padding: 3.5mm 4mm; }
+  .kpi .label { font-size: 7.5pt; color: #4a5257; }
+  .kpi .value { font-size: 17pt; font-weight: 700; margin: 1mm 0 0.5mm; }
+  .kpi .change { font-size: 7.5pt; color: #4a5257; }
+  .up { color: #1e7a46; font-weight: 600; }
+  .down { color: #b23a3a; font-weight: 600; }
+
+  h2 { font-size: 10.5pt; font-weight: 600; margin-bottom: 1.5mm; }
+  .heading { display: flex; justify-content: space-between; align-items: baseline; }
+  .note { font-size: 7.5pt; color: #4a5257; }
+  .legend { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: 0.4mm;
+            margin: 0 1mm 0 3mm; vertical-align: -0.2mm; }
+  .points { border-left: 2px solid #1f5f5b; padding: 0.5mm 0 0.5mm 4mm; }
+  .points ul { margin: 0; padding-left: 4mm; }
+  .points li { margin-bottom: 1mm; }
+  .points li:last-child { margin-bottom: 0; }
+  section { margin-bottom: 7mm; }
+  img { display: block; width: 100%; }
+
+  .columns { display: flex; gap: 8mm; }
+  .columns > div { flex: 1; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
+  th { font-size: 7.5pt; font-weight: 600; color: #4a5257; text-align: right;
+       border-bottom: 1px solid #c9d0d3; padding: 0 0 1.2mm; }
+  td { text-align: right; padding: 1.4mm 0; border-bottom: 1px solid #e3e6e8; }
+  td { font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; font-variant-numeric: normal; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Café · Rapport mensuel des ventes</p>
+  <h1>{{ month }}</h1>
+  <p class="period">{{ period }}, comparé à {{ previous }}</p>
+</header>
+
+{% macro change(value) -%}
+  {%- if value is none -%}
+    pas de comparaison possible
+  {%- else -%}
+    <span class="{{ 'up' if value > 0.0005 else 'down' if value < -0.0005 else '' }}">{{ value | percent(signed=true) }}</span><br>par rapport à {{ previous }}
+  {%- endif -%}
+{%- endmacro %}
+
+<div class="kpis">
+  <div class="kpi">
+    <p class="label">Chiffre d'affaires</p>
+    <p class="value">{{ report.current.revenue | number(2) }}</p>
+    <p class="change">{{ change(changes.revenue) }}</p>
+  </div>
+  <div class="kpi">
+    <p class="label">Ventes</p>
+    <p class="value">{{ report.current.sales_count | number }}</p>
+    <p class="change">{{ change(changes.sales_count) }}</p>
+  </div>
+  <div class="kpi">
+    <p class="label">Montant moyen</p>
+    <p class="value">{{ report.current.average_basket | number(2) if report.current.average_basket is not none else "—" }}</p>
+    <p class="change">{{ change(changes.average_basket) }}</p>
+  </div>
+  <div class="kpi">
+    <p class="label">Articles vendus</p>
+    <p class="value">{{ report.current.quantity | number }}</p>
+    <p class="change">{{ change(changes.quantity) }}</p>
+  </div>
+</div>
+
+<section class="points">
+  <h2>Points clés</h2>
+  <ul>
+    {% for point in key_points %}<li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>Chiffre d'affaires par jour</h2>
+    <p class="note">
+      <span class="legend" style="background: #1f5f5b"></span>du lundi au vendredi
+      <span class="legend" style="background: #8fb3ae"></span>week-end
+    </p>
+  </div>
+  <img src="{{ day_chart }}" alt="Chiffre d'affaires par jour">
+</section>
+
+<div class="columns">
+  <div>
+    <h2>Chiffre d'affaires par article</h2>
+    <img src="{{ item_chart }}" alt="Chiffre d'affaires par article">
+  </div>
+  <div>
+    {% for heading, table in tables %}
+    <h2>{{ heading }}</h2>
+    <table>
+      <thead><tr><th></th><th>Ventes</th><th>Chiffre d'affaires</th><th>Part</th></tr></thead>
+      <tbody>
+        {% for name, line in table.iterrows() %}
+        <tr><td>{{ name }}</td><td>{{ line.sales_count | number }}</td>
+            <td>{{ line.revenue | number(2) }}</td><td>{{ line.share | percent }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </div>
+</div>
+
+</body>
+</html>
