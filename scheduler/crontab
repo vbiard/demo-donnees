@@ -16,3 +16,7 @@
 # register software writes the file and only the import is scheduled.
 10 4 * * * cash-register-export
 15 4 * * * data-import
+
+# On the first day of each month at 4:30, write the report of the month just
+# ended into reports/, as a PDF and an Excel workbook.
+30 4 1 * * monthly-report
