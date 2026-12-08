@@ -138,7 +138,6 @@ du mois écoulé, en PDF et en Excel (voir le [rapport mensuel](rapports.md)).
 
 ```bash
 git pull
-mkdir -p backups imports reports   # dossiers ajoutés par les versions récentes
 docker compose build tools scheduler
 docker compose up -d
 docker compose run --rm tools
@@ -147,16 +146,6 @@ docker compose run --rm tools appsmith-setup --url http://appsmith --public-url 
 
 Le service `tools` n'étant lancé qu'à la demande, `docker compose build` seul
 ne le reconstruit pas : il faut le nommer.
-
-Les versions précédentes de la démo lançaient la réinitialisation nocturne
-depuis la crontab de l'utilisateur. Elle est désormais faite par le service
-`scheduler` : supprimer la ligne `docker compose run --rm tools` de la crontab
-(`crontab -e`).
-
-Le dépôt s'appelait auparavant `demo-reprise-donnees`. Docker Compose nomme
-les volumes d'après le dossier : si le dossier d'une installation existante
-est renommé, ajouter `COMPOSE_PROJECT_NAME=demo-reprise-donnees` dans `.env`
-avant de relancer les conteneurs, pour garder la base et l'application.
 
 Les versions de PostgreSQL et d'Appsmith sont fixées dans `docker-compose.yml`.
 Avant de changer de version d'Appsmith, consulter ses notes de version.
