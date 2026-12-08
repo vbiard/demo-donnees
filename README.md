@@ -1,4 +1,4 @@
-# Données d'un café : reprise, import automatique et sauvegardes
+# Données d'un café : reprise, automatisation et sauvegardes
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org)
@@ -12,7 +12,7 @@
 Démonstration de la prestation
 [Données](https://valentinbiard.fr/prestations#%F0%9F%93%8A-donnees),
 présentée sur [valentinbiard.fr](https://valentinbiard.fr/demonstrations/donnees).
-Ce dépôt contient quatre parties :
+Ce dépôt contient cinq parties :
 
 1. la reprise de 10 000 ventes dans une base PostgreSQL : code, base cible et
    documentation ;
@@ -21,7 +21,8 @@ Ce dépôt contient quatre parties :
    suivi des sauvegardes et des imports ;
 3. l'import automatique des ventes exportées chaque jour par le logiciel de
    caisse ;
-4. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
+4. un rapport mensuel des ventes, généré automatiquement en PDF et en Excel ;
+5. la sauvegarde automatique de la base, dont chaque sauvegarde est vérifiée
    par une restauration.
 
 ## Données source
@@ -136,6 +137,27 @@ double. Par exemple, le fichier du 6 décembre compte 36 lignes : 33 sont
 chargées, dont 6 après correction, 2 sont rejetées (date ou article
 manquant) et 1 doublon est écarté.
 
+## Rapport mensuel
+
+Le 1er de chaque mois, le rapport des ventes du mois écoulé est généré
+automatiquement, en deux fichiers :
+
+- **PDF** d'une page : chiffre d'affaires, nombre de ventes, montant moyen et
+  articles vendus, comparés au mois précédent ; points clés rédigés à partir
+  des chiffres ; chiffre d'affaires par jour et par article ; répartition par
+  moyen de paiement et par lieu de vente.
+- **Excel** : les mêmes chiffres en tableaux, un graphique et la liste des
+  ventes du mois, prêts à être filtrés ou réutilisés.
+
+Les chiffres sont calculés avec les mêmes définitions que le tableau de bord
+de l'application : additionnés sur l'année, ils redonnent ses totaux.
+
+Exemple : le rapport de novembre 2023 (754 ventes, 6 650,00 de chiffre
+d'affaires), en [PDF](docs/exemples/rapport_2023-11.pdf) et en
+[Excel](docs/exemples/rapport_2023-11.xlsx).
+
+![Rapport mensuel de novembre 2023](docs/images/rapport-mensuel.png)
+
 ## Sauvegardes
 
 La base est sauvegardée automatiquement chaque nuit. Chaque sauvegarde est
@@ -161,6 +183,7 @@ restaurée avec succès.
 | 4 h 00 | Réinitialisation de la démo : rechargement des données d'origine |
 | 4 h 10 | Export des ventes du jour par la caisse simulée |
 | 4 h 15 | Import du fichier de la caisse |
+| 4 h 30, le 1er du mois | Rapport mensuel du mois écoulé, en PDF et en Excel |
 
 Ces tâches sont définies dans le dépôt
 ([scheduler/crontab](scheduler/crontab)) et lancées par un service Docker :
@@ -175,6 +198,7 @@ Pour comprendre la reprise :
 | [Notebook](notebooks/demo.ipynb) | Déroulé de la reprise, étape par étape, avec ses résultats |
 | [Règles qualité](docs/regles-qualite.md) | Corrections appliquées et critères de rejet |
 | [Dictionnaire de données](docs/dictionnaire-de-donnees.md) | Description de chaque table et de chaque colonne de la base |
+| [Rapport d'exemple](docs/exemples/rapport_2023-11.pdf) | Rapport mensuel de novembre 2023, aussi en [Excel](docs/exemples/rapport_2023-11.xlsx) |
 
 Pour installer ou modifier la démo :
 
@@ -183,8 +207,9 @@ Pour installer ou modifier la démo :
 | [Documentation technique](docs/technique.md) | Installation, exécution et tests |
 | [Déploiement](docs/deploiement.md) | Installation sur un serveur |
 | [Import quotidien](docs/imports.md) | Fonctionnement et suivi de l'import des ventes de la caisse |
+| [Rapport mensuel](docs/rapports.md) | Contenu, calcul et génération du rapport mensuel |
 | [Sauvegardes](docs/sauvegardes.md) | Procédure de sauvegarde et de restauration |
-| [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde, de la réinitialisation et de l'import |
+| [Tâches planifiées](scheduler/crontab) | Horaires de la sauvegarde, de la réinitialisation, de l'import et du rapport |
 | [Schéma PostgreSQL](db/schema.sql) | Tables et règles de la base |
 | [Couche applicative](db/app.sql) | Calculs du tableau de bord, messages d'erreur et droits de l'application |
 | [Journaux](db/operations.sql) | Historique des imports et des sauvegardes, conservé d'une nuit à l'autre |
