@@ -6,13 +6,13 @@ import pandas as pd
 import psycopg
 from psycopg import sql
 
-from demo_reprise_donnees.config import (
+from demo_donnees.config import (
     APP_ROLE,
     PROJECT_DIR,
     app_role_password,
     database_conninfo,
 )
-from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
+from demo_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
 
 SCHEMA_FILE = PROJECT_DIR / "db" / "schema.sql"
 OPERATIONS_FILE = PROJECT_DIR / "db" / "operations.sql"

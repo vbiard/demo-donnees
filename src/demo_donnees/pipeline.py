@@ -1,9 +1,9 @@
 import pandas as pd
 
-from demo_reprise_donnees.extract import download_dataset, load_raw
-from demo_reprise_donnees.load import load
-from demo_reprise_donnees.quality import rows_with_invalid
-from demo_reprise_donnees.transform import clean
+from demo_donnees.extract import download_dataset, load_raw
+from demo_donnees.load import load
+from demo_donnees.quality import rows_with_invalid
+from demo_donnees.transform import clean
 
 
 def run() -> pd.DataFrame:

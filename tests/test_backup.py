@@ -7,9 +7,9 @@ import pandas as pd
 import psycopg
 import pytest
 
-from demo_reprise_donnees import backup as backups
-from demo_reprise_donnees.load import load, query
-from demo_reprise_donnees.transform import clean
+from demo_donnees import backup as backups
+from demo_donnees.load import load, query
+from demo_donnees.transform import clean
 
 needs_client_tools = pytest.mark.skipif(
     shutil.which("pg_dump") is None,

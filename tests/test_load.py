@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pandas as pd
 
-from demo_reprise_donnees.load import load, query, target_totals, try_insert_sale
-from demo_reprise_donnees.transform import clean
+from demo_donnees.load import load, query, target_totals, try_insert_sale
+from demo_donnees.transform import clean
 
 VALID_SALE = {
     "item": "Coffee",

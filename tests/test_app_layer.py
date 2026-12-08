@@ -4,9 +4,9 @@ import psycopg
 import pytest
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
-from demo_reprise_donnees.config import APP_ROLE, app_role_password
-from demo_reprise_donnees.load import load, query
-from demo_reprise_donnees.transform import clean
+from demo_donnees.config import APP_ROLE, app_role_password
+from demo_donnees.load import load, query
+from demo_donnees.transform import clean
 
 SALE_COLUMNS = "item, quantity, unit_price, total_amount, payment_method, location, transaction_date"
 VALID_SALE = ("Coffee", 2, 2, 4, "Cash", "In-store", "2023-01-05")

@@ -3,14 +3,14 @@
 import pandas as pd
 import pytest
 
-from demo_reprise_donnees.extract import RAW_DIR, RAW_FILE, load_raw
-from demo_reprise_donnees.quality import rows_with_invalid
-from demo_reprise_donnees.reference import MENU_PRICES
-from demo_reprise_donnees.transform import REQUIRED_COLUMNS, clean
+from demo_donnees.extract import RAW_DIR, RAW_FILE, load_raw
+from demo_donnees.quality import rows_with_invalid
+from demo_donnees.reference import MENU_PRICES
+from demo_donnees.transform import REQUIRED_COLUMNS, clean
 
 pytestmark = pytest.mark.skipif(
     not (RAW_DIR / RAW_FILE).exists(),
-    reason="dataset not downloaded: run `uv run demo-reprise-donnees` first",
+    reason="dataset not downloaded: run `uv run demo-donnees` first",
 )
 
 

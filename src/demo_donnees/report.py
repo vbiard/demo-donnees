@@ -32,10 +32,10 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from weasyprint import HTML
 
-from demo_reprise_donnees.config import PROJECT_DIR
-from demo_reprise_donnees.imports import demo_date
-from demo_reprise_donnees.load import query
-from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
+from demo_donnees.config import PROJECT_DIR
+from demo_donnees.imports import demo_date
+from demo_donnees.load import query
+from demo_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
 
 REPORT_DIR = PROJECT_DIR / "reports"
 TEMPLATE_DIR = Path(__file__).parent / "templates"
@@ -385,7 +385,7 @@ def _breakdown_sheet(workbook: Workbook, title: str, label: str, table: pd.DataF
 def workbook(report: Report) -> Workbook:
     book = Workbook()
     book.properties.title = f"Rapport mensuel des ventes : {month_label(report.month)}"
-    book.properties.creator = "demo-reprise-donnees"
+    book.properties.creator = "demo-donnees"
 
     summary = book.active
     summary.title = "Synthèse"

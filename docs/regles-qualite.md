@@ -2,7 +2,7 @@
 
 Ce document décrit comment chaque valeur de la source est contrôlée, corrigée
 ou rejetée pendant la reprise. Le code correspondant est dans
-[transform.py](../src/demo_reprise_donnees/transform.py), et l'effet de chaque
+[transform.py](../src/demo_donnees/transform.py), et l'effet de chaque
 règle sur les données réelles est chiffré dans le
 [notebook de démonstration](../notebooks/demo.ipynb).
 

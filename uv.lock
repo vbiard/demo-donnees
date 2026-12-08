@@ -299,7 +299,7 @@ wheels = [
 ]
 
 [[package]]
-name = "demo-reprise-donnees"
+name = "demo-donnees"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

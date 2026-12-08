@@ -28,8 +28,8 @@ import psycopg
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
-from demo_reprise_donnees.config import PROJECT_DIR, database_conninfo
-from demo_reprise_donnees.load import OPERATIONS_FILE, ensure_app_role
+from demo_donnees.config import PROJECT_DIR, database_conninfo
+from demo_donnees.load import OPERATIONS_FILE, ensure_app_role
 
 BACKUP_DIR = PROJECT_DIR / "backups"
 LOG_TABLES = ["backup_log", "import_log", "import_rejects"]

@@ -1,6 +1,6 @@
 import pandas as pd
 
-from demo_reprise_donnees.transform import clean
+from demo_donnees.transform import clean
 
 
 def only_row(df: pd.DataFrame) -> pd.Series:

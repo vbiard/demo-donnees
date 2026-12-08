@@ -2,9 +2,9 @@
 
 import re
 
-from demo_reprise_donnees.config import PROJECT_DIR
-from demo_reprise_donnees.load import load, query
-from demo_reprise_donnees.transform import clean
+from demo_donnees.config import PROJECT_DIR
+from demo_donnees.load import load, query
+from demo_donnees.transform import clean
 
 DICTIONARY = (PROJECT_DIR / "docs" / "dictionnaire-de-donnees.md").read_text()
 

@@ -28,12 +28,12 @@ cellules. Le notebook télécharge les données au premier lancement.
 Pour exécuter la reprise complète sans le notebook, et afficher le bilan :
 
 ```bash
-uv run demo-reprise-donnees
+uv run demo-donnees
 ```
 
 ## Lancer l'application Appsmith
 
-Après le chargement des données (notebook ou `uv run demo-reprise-donnees`) :
+Après le chargement des données (notebook ou `uv run demo-donnees`) :
 
 ```bash
 uv run appsmith-setup
@@ -51,7 +51,7 @@ L'éditeur est accessible sur <http://localhost:8080> avec le compte
 administrateur. Relancer `appsmith-setup` met l'application à jour avec la
 version du dépôt, sans changer son adresse.
 
-Recharger les données (`uv run demo-reprise-donnees`) remet la base dans son
+Recharger les données (`uv run demo-donnees`) remet la base dans son
 état d'origine. Les ventes saisies dans l'application sont alors perdues.
 
 ## Étapes de la reprise
@@ -190,7 +190,7 @@ docker compose run --rm -v .:/src:ro -w /src \
 ## Organisation du code
 
 ```
-src/demo_reprise_donnees/
+src/demo_donnees/
     config.py     # connexion à la base, lue depuis .env
     extract.py    # téléchargement et lecture des données brutes
     quality.py    # profil qualité (valeurs invalides)

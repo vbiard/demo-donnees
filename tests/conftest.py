@@ -34,7 +34,7 @@ def test_conninfo():
     (start it with `docker compose up -d`).
     """
     psycopg = pytest.importorskip("psycopg")
-    from demo_reprise_donnees.config import database_conninfo
+    from demo_donnees.config import database_conninfo
 
     try:
         admin = psycopg.connect(database_conninfo(), autocommit=True, connect_timeout=3)

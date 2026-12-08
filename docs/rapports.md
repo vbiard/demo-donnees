@@ -71,8 +71,8 @@ Sans `--month`, la commande génère le rapport du mois écoulé.
 ## Modifier la présentation
 
 La mise en page du PDF est une page HTML et CSS,
-[templates/report.html](../src/demo_reprise_donnees/templates/report.html),
+[templates/report.html](../src/demo_donnees/templates/report.html),
 convertie en PDF par [WeasyPrint](https://weasyprint.org). Les graphiques sont
 tracés avec matplotlib, le classeur est écrit avec openpyxl. Les calculs et
 les points clés sont dans
-[report.py](../src/demo_reprise_donnees/report.py).
+[report.py](../src/demo_donnees/report.py).

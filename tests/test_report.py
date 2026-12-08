@@ -6,9 +6,9 @@ from datetime import date
 import pytest
 from openpyxl import load_workbook
 
-from demo_reprise_donnees import report
-from demo_reprise_donnees.load import load, query
-from demo_reprise_donnees.transform import clean
+from demo_donnees import report
+from demo_donnees.load import load, query
+from demo_donnees.transform import clean
 
 NOVEMBER = date(2023, 11, 1)
 

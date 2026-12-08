@@ -4,8 +4,8 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from demo_reprise_donnees.quality import INVALID_MARKERS
-from demo_reprise_donnees.reference import MENU_PRICES
+from demo_donnees.quality import INVALID_MARKERS
+from demo_donnees.reference import MENU_PRICES
 
 # Prices shared by several items cannot identify an item.
 _price_counts = Counter(MENU_PRICES.values())

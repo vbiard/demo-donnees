@@ -46,4 +46,4 @@ COPY scheduler ./scheduler
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
-CMD ["demo-reprise-donnees"]
+CMD ["demo-donnees"]

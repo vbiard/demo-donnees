@@ -7,10 +7,10 @@ import psycopg
 import pytest
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
-from demo_reprise_donnees.appsmith import APP_FILE
-from demo_reprise_donnees.config import APP_ROLE, app_role_password
-from demo_reprise_donnees.load import load
-from demo_reprise_donnees.transform import clean
+from demo_donnees.appsmith import APP_FILE
+from demo_donnees.config import APP_ROLE, app_role_password
+from demo_donnees.load import load
+from demo_donnees.transform import clean
 
 EXPORT = json.loads(APP_FILE.read_text())
 QUERIES = [

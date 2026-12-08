@@ -6,9 +6,9 @@ from datetime import date
 import psycopg
 import pytest
 
-from demo_reprise_donnees import imports
-from demo_reprise_donnees.load import load, query
-from demo_reprise_donnees.transform import clean
+from demo_donnees import imports
+from demo_donnees.load import load, query
+from demo_donnees.transform import clean
 
 DAY = date(2023, 12, 3)  # an export with corrected, rejected and duplicate rows
 

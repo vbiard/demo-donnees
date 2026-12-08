@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from demo_reprise_donnees.config import APP_ROLE, PROJECT_DIR, app_role_password
+from demo_donnees.config import APP_ROLE, PROJECT_DIR, app_role_password
 
 APP_FILE = PROJECT_DIR / "appsmith" / "ventes-du-cafe.json"
 SAMPLE_APPLICATION = "My first application"

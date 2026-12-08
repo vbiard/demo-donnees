@@ -37,7 +37,7 @@ Sont conservées :
 Les sauvegardes trop anciennes ne sont supprimées qu'après une sauvegarde
 vérifiée : en cas d'échecs répétés, les sauvegardes existantes restent en
 place. Les durées se règlent dans
-[backup.py](../src/demo_reprise_donnees/backup.py) (`KEEP_DAYS`,
+[backup.py](../src/demo_donnees/backup.py) (`KEEP_DAYS`,
 `KEEP_WEEKS`).
 
 ## Suivre les sauvegardes

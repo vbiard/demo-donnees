@@ -1,4 +1,4 @@
-from demo_reprise_donnees.pipeline import run
+from demo_donnees.pipeline import run
 
 
 def main() -> None:

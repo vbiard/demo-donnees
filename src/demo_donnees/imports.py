@@ -27,9 +27,9 @@ from pathlib import Path
 import pandas as pd
 import psycopg
 
-from demo_reprise_donnees.config import PROJECT_DIR, database_conninfo
-from demo_reprise_donnees.extract import load_raw
-from demo_reprise_donnees.load import (
+from demo_donnees.config import PROJECT_DIR, database_conninfo
+from demo_donnees.extract import load_raw
+from demo_donnees.load import (
     COLUMN_MAPPING,
     OPERATIONS_FILE,
     TARGET_COLUMNS,
@@ -37,9 +37,9 @@ from demo_reprise_donnees.load import (
     records,
     to_target_model,
 )
-from demo_reprise_donnees.quality import INVALID_MARKERS, rows_with_invalid
-from demo_reprise_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
-from demo_reprise_donnees.transform import clean
+from demo_donnees.quality import INVALID_MARKERS, rows_with_invalid
+from demo_donnees.reference import LOCATIONS, MENU_PRICES, PAYMENT_METHODS
+from demo_donnees.transform import clean
 
 IMPORT_DIR = PROJECT_DIR / "imports"
 DONE_DIR = "traites"
