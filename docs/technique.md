@@ -131,6 +131,16 @@ décrites dans l'[import quotidien](imports.md). L'import réutilise les
 fonctions de la reprise : lecture (`extract.py`), règles de correction
 (`transform.py`) et écriture en base (`load.py`).
 
+## Rapport mensuel
+
+La commande `monthly-report` est décrite dans le
+[rapport mensuel](rapports.md). Le PDF est mis en page par
+[WeasyPrint](https://weasyprint.org), qui a besoin de la bibliothèque Pango et
+d'une police : l'image du service `tools` contient Pango et la police Inter.
+Pour générer les rapports ou lancer leurs tests en local, installer Pango
+comme indiqué dans la
+[documentation de WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html).
+
 ## Sauvegardes
 
 Les commandes `db-backup` et `db-restore` sont décrites dans la
@@ -160,6 +170,8 @@ Les tests couvrent :
   `sales`, exécution des requêtes de lecture avec le rôle `cafe_app` ;
 - l'import : fichier de la caisse simulée, chargement, doublons, fichier
   d'un autre format, fichier refusé par la base ;
+- le rapport mensuel : mois couvert, chiffres du mois, total des douze mois
+  égal au tableau de bord, points clés, fichiers PDF et Excel ;
 - les sauvegardes : règle de conservation, vérification par restauration,
   journal, restauration.
 
@@ -189,6 +201,9 @@ src/demo_reprise_donnees/
     appsmith.py   # installation de l'application (commande appsmith-setup)
     imports.py    # caisse simulée et import quotidien (cash-register-export, data-import)
     backup.py     # sauvegarde vérifiée et restauration (db-backup, db-restore)
+    report.py     # rapport mensuel en PDF et en Excel (monthly-report)
+    templates/
+        report.html  # mise en page du rapport PDF
 db/
     schema.sql    # schéma cible et règles métier
     app.sql       # vues, messages et droits utilisés par l'application
@@ -196,6 +211,7 @@ db/
 appsmith/
     ventes-du-cafe.json  # export de l'application Appsmith
 docs/             # dictionnaire de données, règles qualité, documentation technique, déploiement
+    exemples/     # rapport mensuel de novembre 2023, en PDF et en Excel
 notebooks/
     demo.ipynb    # le déroulé de la démo
 tests/            # tests pytest

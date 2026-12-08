@@ -27,7 +27,7 @@ PostgreSQL n'est accessible que depuis le serveur lui-même (`127.0.0.1`).
 git clone https://github.com/vbiard/demo-reprise-donnees.git
 cd demo-reprise-donnees
 cp .env.example .env
-mkdir data backups imports    # sinon Docker les crée au nom de root et l'écriture échoue
+mkdir data backups imports reports   # sinon Docker les crée au nom de root et l'écriture échoue
 ```
 
 Dans `.env` :
@@ -129,10 +129,16 @@ Chaque nuit à 4 h 10, la caisse simulée dépose les ventes du jour dans
 `imports/`, puis à 4 h 15 le service les importe (voir
 l'[import quotidien](imports.md)).
 
+### Rapport mensuel
+
+Le 1er de chaque mois à 4 h 30, le service écrit dans `reports/` le rapport
+du mois écoulé, en PDF et en Excel (voir le [rapport mensuel](rapports.md)).
+
 ## Mise à jour
 
 ```bash
 git pull
+mkdir -p backups imports reports   # dossiers ajoutés par les versions récentes
 docker compose build tools scheduler
 docker compose up -d
 docker compose run --rm tools
